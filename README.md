@@ -2,7 +2,7 @@
 
 Sistema de costos, análisis geométrico 3D, planificación y presupuestos para impresión 3D FDM de JZ3D (Joaquín Zarza).
 
-Disponible online en GitHub Pages: **[https://3dises.github.io/Calcu3D/](https://3dises.github.io/Calcu3D/)**
+Disponible online en GitHub Pages: **[https://joakozarza.github.io/Calcu3D/](https://joakozarza.github.io/Calcu3D/)**
 
 ---
 
