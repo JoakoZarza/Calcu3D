@@ -1,20 +1,16 @@
-# ISES 3D Pro — Calculadora Técnica, Visor 3D y Planificador FDM 🏛️⚙️
+# JZ3D — Calculadora de impresión 3D
 
-Sistema profesional de costos, análisis geométrico 3D, planificación Gantt y presupuestación formal para impresión 3D FDM, desarrollado para el **Laboratorio de Fabricación Digital y Prototipado del Instituto de Educación Superior (ISES)**.
+Sistema de costos, análisis geométrico 3D, planificación y presupuestos para impresión 3D FDM de JZ3D (Joaquín Zarza).
 
 Disponible online en GitHub Pages: **[https://3dises.github.io/Calcu3D/](https://3dises.github.io/Calcu3D/)**
 
 ---
 
-## 🎨 Identidad Visual Institucional
+## Identidad y modos
 
-Diseñada bajo los colores institucionales de ISES en orden estricto de prioridad:
+La interfaz usa ultravioletas (#2A1466 y #5B21E6), lima (#B8F02A) y mostaza (#E1A60F), con bandas horizontales inspiradas en las capas FDM. La lima señala acciones y precio; la mostaza indica advertencias y estimaciones.
 
-1. **Blanco (Prioridad 1 — Predominante)**: Superficies limpias, alta legibilidad, contraste técnico e informes listos para imprimir.
-2. **Rojo Institucional (Prioridad 2 — Acento Primario `#dc2626`)**: Emblema ISES, botones de acción principal, perfiles comerciales, bordes de énfasis y métricas clave.
-3. **Azul Académico / Técnico (Prioridad 3 — Estructura `#1e3a8a` / `#2563eb`)**: Cabeceras técnicas, visor 3D, barra de desglose, planificador de etapas y fórmulas de ingeniería.
-
----
+La calculadora abre en **Simple** para orientar a quien recién empieza: permite importar una placa preparada desde Bambu Studio o cargar manualmente el tiempo y los gramos de Bambu Handy. **Pro** conserva los controles técnicos, el visor, tarifas, materiales, máquina, mano de obra, extras, gastos, herramientas de cotización, PDF, Gantt y fórmulas. Ambos modos comparten el mismo cálculo y guardan la selección sin borrar los datos existentes.
 
 ## 🚀 Funcionalidades Principales
 
@@ -24,9 +20,9 @@ Diseñada bajo los colores institucionales de ISES en orden estricto de priorida
 - **Lectura Exacta de Laminadores**: Lee metadatos de tiempo y peso (incluyendo múltiples colores AMS/MMU) desde `.gcode`, `.gco` y `.3mf` laminados (Cura, Bambu Studio, OrcaSlicer, PrusaSlicer).
 
 ### 2. Selector de Perfiles de Tarifa y Modo Dual
-- **Modo Profesional / Académico** y **Modo Rápido** (con renumeración automática de pasos).
-- **Perfiles de Tarifa Institucionales**:
-  - **Uso Interno / Cátedra**: Costo puro de reposición sin margen ni mano de obra comercial.
+- **Simple** es la entrada guiada para datos de Bambu Studio o Bambu Handy; **Pro** mantiene los parámetros y herramientas técnicas.
+- **Perfiles de Tarifa**:
+  - **Al costo**: Costo puro de reposición sin margen ni mano de obra comercial.
   - **Tarifa Estudiantil**: Margen reducido para fondo de mantenimiento y reposición.
   - **Comercial Externo**: Margen completo, amortización de equipamiento, mano de obra y comisiones.
   - **Personalizado**: Ajuste manual libre.
@@ -49,4 +45,4 @@ Diseñada bajo los colores institucionales de ISES en orden estricto de priorida
 
 ---
 
-*Desarrollado para ISES — Laboratorio de Fabricación Digital 3D.*
+*Desarrollado para JZ3D — Impresión 3D.*

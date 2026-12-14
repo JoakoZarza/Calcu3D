@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ISES 3D Pro | Calculadora Técnica, Visor STL/3MF y Planificador FDM</title>
-  <meta name="description" content="Calculadora profesional de costos, visor 3D STL/3MF, planificador Gantt y presupuestos formales para impresión 3D FDM. ISES Laboratorio de Fabricación Digital.">
+  <title>JZ3D | Calculadora de impresión 3D</title>
+  <meta name="description" content="Calculadora de costos y presupuestos para impresión 3D FDM de JZ3D, Joaquín Zarza.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,46 +12,46 @@
 :root {
   /* Institutional Colors: Blanco (1), Rojo (2), Azul (3) */
   --white: #ffffff;
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #f6f4f1;
   --bg-surface: #ffffff;
-  --bg-alt: #f1f5f9;
-  --border-color: #e2e8f0;
-  --border-hover: #cbd5e1;
-  
-  /* Primary Brand: Rojo Institucional ISES */
-  --red-600: #dc2626;
-  --red-700: #b91c1c;
-  --red-800: #991b1b;
-  --red-500: #ef4444;
-  --red-100: #fee2e2;
-  --red-50: #fef2f2;
-  
-  /* Secondary Brand: Azul Técnico / Académico ISES */
-  --blue-900: #0f172a;
-  --blue-800: #1e3a8a;
-  --blue-700: #1d4ed8;
-  --blue-600: #2563eb;
-  --blue-500: #3b82f6;
-  --blue-100: #dbeafe;
-  --blue-50: #eff6ff;
+  --bg-alt: #eeebf5;
+  --border-color: #d8d3e2;
+  --border-hover: #aaa1bc;
+
+  /* Primary Brand: Rojo JZ3D */
+  --red-600: #5B21E6;
+  --red-700: #4317ad;
+  --red-800: #2A1466;
+  --red-500: #7650db;
+  --red-100: #eee8fb;
+  --red-50: #f7f4fd;
+
+  /* Secondary Brand: Azul Técnico / Académico JZ3D */
+  --blue-900: #2A1466;
+  --blue-800: #392078;
+  --blue-700: #5B21E6;
+  --blue-600: #6440b4;
+  --blue-500: #7650db;
+  --blue-100: #eee8fb;
+  --blue-50: #f7f4fd;
 
   /* Neutral Text & Shadows */
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-dim: #94a3b8;
+  --text-main: #211a2d;
+  --text-muted: #554d61;
+  --text-dim: #6b6375;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
   --shadow-lg: 0 10px 25px -5px rgb(15 23 42 / 0.1), 0 4px 10px -4px rgb(15 23 42 / 0.06);
   --shadow-red: 0 4px 14px 0 rgba(220, 38, 38, 0.25);
   --shadow-blue: 0 4px 14px 0 rgba(30, 58, 138, 0.18);
-  
+
   /* Breakdown Palette */
-  --cat-material: #dc2626;
-  --cat-machine: #1e3a8a;
-  --cat-energy: #0ea5e9;
-  --cat-labor: #f59e0b;
-  --cat-extras: #8b5cf6;
-  --cat-overhead: #0284c7;
+  --cat-material: #5B21E6;
+  --cat-machine: #2A1466;
+  --cat-energy: #8b70c6;
+  --cat-labor: #E1A60F;
+  --cat-extras: #7852c6;
+  --cat-overhead: #49377b;
   --cat-fees: #64748b;
 
   --radius-sm: 6px;
@@ -149,7 +149,7 @@ input, select, textarea, button {
 .emblem-box {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, var(--red-600) 0%, var(--red-700) 100%);
+  background: var(--red-800);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
@@ -268,9 +268,6 @@ input, select, textarea, button {
   background: var(--white);
   color: var(--blue-900);
   box-shadow: var(--shadow-sm);
-}
-.mode-pill.active.pro {
-  color: var(--red-600);
 }
 .profile-pill {
   font-size: 0.78rem;
@@ -440,7 +437,7 @@ input, select, textarea, button {
 }
 .viewer-canvas-wrap {
   position: relative;
-  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  background: linear-gradient(180deg, #f6f4f1 0%, #d8d3e2 100%);
   border: 1.5px solid var(--border-hover);
   border-radius: var(--radius-md);
   min-height: 300px;
@@ -764,7 +761,7 @@ summary::-webkit-details-marker {
 
 /* Highlighted Important Inputs (.input-key) */
 .field.input-key {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f4f1 100%);
   border: 1.5px solid #cbd5e1;
   border-left: 3.5px solid var(--blue-700);
   border-radius: var(--radius-md);
@@ -773,7 +770,7 @@ summary::-webkit-details-marker {
 }
 .field.input-key.accent-red {
   border-left-color: var(--red-600);
-  background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f7f4fd 100%);
 }
 .field.input-key label {
   font-weight: 800;
@@ -931,7 +928,7 @@ body.is-pro .pro-only-grid {
 
 /* Top Price Highlight */
 .price-hero {
-  background: linear-gradient(135deg, var(--blue-900) 0%, #1e3a8a 100%);
+  background: var(--blue-900);
   color: white;
   padding: 22px 20px;
   position: relative;
@@ -972,7 +969,7 @@ body.is-pro .pro-only-grid {
 }
 .price-hero-sub {
   font-size: 0.88rem;
-  color: #e2e8f0;
+  color: #d8d3e2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1008,7 +1005,7 @@ body.is-pro .pro-only-grid {
   border-left: 4px solid var(--blue-800);
 }
 .kpi-cell.output-key-profit {
-  border-left: 4px solid #059669;
+  border-left: 4px solid #2A1466;
   background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
 }
 .kpi-title {
@@ -1026,7 +1023,7 @@ body.is-pro .pro-only-grid {
   font-family: 'JetBrains Mono', monospace;
 }
 .kpi-number.green {
-  color: #047857;
+  color: #2A1466;
 }
 .kpi-number.negative {
   color: var(--red-600);
@@ -1412,7 +1409,7 @@ body.is-pro .pro-only-grid {
   background: linear-gradient(90deg, var(--blue-700), var(--blue-800));
 }
 .gantt-bar.post {
-  background: #059669;
+  background: #2A1466;
 }
 .gantt-legend {
   display: flex;
@@ -1721,7 +1718,7 @@ body.is-pro .pro-only-grid {
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #2A1466 !important;
     font-size: 9.5pt;
   }
   .top-ribbon, .header, .controls-banner, .main-grid, .tech-panel-section,
@@ -1739,7 +1736,7 @@ body.is-pro .pro-only-grid {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 3.5px solid #dc2626;
+    border-bottom: 3.5px solid #5B21E6;
     padding-bottom: 12px;
     margin-bottom: 16px;
   }
@@ -1755,7 +1752,7 @@ body.is-pro .pro-only-grid {
   }
   .print-logo-text h2 {
     font-size: 15pt;
-    color: #0f172a;
+    color: #2A1466;
     margin: 0;
     font-weight: 800;
   }
@@ -1767,7 +1764,7 @@ body.is-pro .pro-only-grid {
   .print-doc-badge {
     display: inline-block;
     margin-top: 4px;
-    background: #dc2626;
+    background: #5B21E6;
     color: #ffffff;
     font-size: 7.5pt;
     font-weight: 800;
@@ -1787,9 +1784,9 @@ body.is-pro .pro-only-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
-    background: #f8fafc;
+    background: #f6f4f1;
     border: 1px solid #cbd5e1;
-    border-left: 4px solid #1e3a8a;
+    border-left: 4px solid #392078;
     border-radius: 6px;
     padding: 10px 14px;
     margin-bottom: 16px;
@@ -1803,7 +1800,7 @@ body.is-pro .pro-only-grid {
     margin-bottom: 16px;
   }
   .print-table th {
-    background: #0f172a;
+    background: #2A1466;
     color: #ffffff;
     text-align: left;
     padding: 8px 10px;
@@ -1829,12 +1826,12 @@ body.is-pro .pro-only-grid {
     border-radius: 6px;
     padding: 10px 12px;
     font-size: 8.2pt;
-    background: #f8fafc;
+    background: #f6f4f1;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   .print-finance-box {
-    border: 1.5px solid #1e3a8a;
+    border: 1.5px solid #392078;
     border-radius: 6px;
     padding: 10px 14px;
     background: #ffffff;
@@ -1846,12 +1843,12 @@ body.is-pro .pro-only-grid {
     font-size: 9pt;
   }
   .print-finance-row.total {
-    border-top: 2px solid #dc2626;
+    border-top: 2px solid #5B21E6;
     margin-top: 6px;
     padding-top: 7px;
     font-size: 12pt;
     font-weight: 800;
-    color: #0f172a;
+    color: #2A1466;
   }
   .print-terms {
     margin-top: 14px;
@@ -1866,7 +1863,7 @@ body.is-pro .pro-only-grid {
     justify-content: space-between;
   }
   .print-sig-line {
-    border-top: 1px solid #0f172a;
+    border-top: 1px solid #2A1466;
     width: 210px;
     text-align: center;
     padding-top: 5px;
@@ -1898,16 +1895,61 @@ body.is-pro .pro-only-grid {
   }
 }
 
-  </style>
+
+
+:root {
+  --lime:#B8F02A;--mustard:#E1A60F;--ultraviolet:#2A1466;--violet:#5B21E6
+}
+body {
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(42,20,102,.055) 23px 25px);background-attachment:scroll}
+}
+:focus-visible {
+  outline:3px solid #5B21E6!important;outline-offset:3px}
+}
+.header, .mode-pills, .simple-result {
+  position:relative;isolation:isolate}.header{background:transparent;border:0;box-shadow:none}.mode-pills{border-radius:12px;background:transparent}.mode-pill.active{background:#2A1466;color:#fff}.btn-action,.btn-print,.btn-apply-viewer{background:#B8F02A!important;color:#211a2d!important;border-color:#8eae18!important;box-shadow:none!important}.price-hero{background:#2A1466;border-bottom-color:#B8F02A}.simple-only{display:none}body.is-quick .simple-only{display:block}body.is-quick .top-ribbon,body.is-quick .controls-banner,body.is-quick #calcForm,body.is-quick .calculator-results-col,body.is-quick .tech-panel-section,body.is-quick #educacion,body.is-quick .footer{display:none!important}.simple-wrap{max-width:760px;margin:26px auto 72px;padding:0 18px}.simple-title{color:#2A1466;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.03em}.simple-intro{color:#554d61;margin-bottom:26px}.simple-step{background:#fff;border:1px solid #d8d3e2;border-left:5px solid #5B21E6;border-radius:12px;padding:20px;margin:16px 0}.simple-step h2{font-size:1.05rem;margin-bottom:12px;color:#2A1466}.simple-choice-row{display:flex;gap:10px;flex-wrap:wrap}.simple-choice{min-height:48px;padding:12px 16px;border:1px solid #aaa1bc;border-radius:8px;background:#fff;color:#211a2d;font-weight:700;cursor:pointer}.simple-choice[aria-pressed=true]{border:2px solid #5B21E6;background:#f7f4fd}.simple-field{display:grid;gap:6px;margin:12px 0;max-width:320px;font-weight:650}.simple-field input{min-height:48px;border:1px solid #8c8396;border-radius:7px;padding:10px 12px;background:white;color:#211a2d}.simple-instructions{margin:8px 0 16px 20px;color:#554d61}.simple-drop{border:2px dashed #6440b4;padding:22px;border-radius:9px;text-align:center}.simple-result{display:none;background:transparent;padding:22px;border:1px solid #d8d3e2;border-radius:14px;margin:18px 0}body.simple-ready .simple-result{display:block}.simple-price{display:inline-block;background:#2A1466;color:#B8F02A;padding:10px 14px;border-radius:8px;font-size:clamp(2rem,9vw,3.1rem);font-weight:800;line-height:1.1;margin:8px 0}.simple-note{margin:12px 0;color:#554d61}.simple-warning{color:#654900;background:#fff3c9;padding:10px 12px;border-left:4px solid #E1A60F;margin:10px 0}.simple-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.simple-next{padding:12px 16px;border:0;border-radius:8px;background:#B8F02A;color:#211a2d;font-weight:800;min-height:48px;cursor:pointer}.simple-pro-link{display:inline-block;margin-top:14px;color:#392078;font-weight:700}body.is-quick .brand-text p{display:none}body.is-quick .header-actions{display:none}body.is-pro .controls-banner .mode-pills{display:none}@media(max-width:640px){.header-inner{flex-direction:row;align-items:center}.header-actions{width:auto}.header-actions a,.header-actions .btn-print{display:none}.header-inner{padding:10px 0}.simple-wrap{margin-top:20px}.simple-step{padding:16px}.simple-choice-row{display:grid}.simple-choice{width:100%;text-align:left}.simple-actions>*{width:100%}}@media(prefers-reduced-transparency:reduce){.header::before,.mode-pills::before,.simple-result::before{backdrop-filter:none!important;background:#fff}}@media(prefers-contrast:more){.simple-step,.simple-result{border:2px solid #2A1466}.simple-field input{border:2px solid #211a2d}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.glass-surface{position:relative;isolation:isolate;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px rgba(255,255,255,.92),0 8px 24px rgba(42,20,102,.08);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25)}
+.glass-surface::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid rgba(255,255,255,.55);mask-image:linear-gradient(135deg,#000,transparent 48%,#000)}
+@media(prefers-reduced-transparency:reduce){.glass-surface{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}}
+@media(prefers-contrast:more){.glass-surface{background:#fff!important;border:2px solid #211a2d;backdrop-filter:none!important}}
+
+  /* JZ3D: ultravioleta de base, lima para la acción y el precio, mostaza de acento */
+body{background-color:var(--ultraviolet);background-image:repeating-linear-gradient(115deg,transparent 0 180px,var(--mustard) 180px 204px,transparent 204px 214px,var(--lime) 214px 224px,transparent 224px 420px);background-attachment:fixed}
+.simple-title,.simple-intro{color:#fff}
+.simple-step{border-left:0!important}
+.simple-result{background:var(--lime)!important;color:#211a2d;border:0!important}
+.simple-result *:not(button):not(a):not(.simple-warning){color:#211a2d!important}
+.simple-result.glass-surface{background:rgba(184,240,42,.86)!important}
+.emblem-box{background:var(--ultraviolet);color:var(--lime)}
+.step-num{background:var(--mustard)!important;color:#211a2d!important}
+.tech-panel-section,.edu-section{background-color:#f6f4f1}
+@media print{body{background:#fff!important}}
+.simple-result #simplePrice{color:var(--lime)!important}
+.header,.header.glass-surface{position:sticky;top:0;z-index:50}
+.header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25)}
+.header.glass-surface{background:rgba(255,255,255,.74)}
+.header .mode-pills-header{flex-wrap:nowrap;flex:none}
+.header .mode-pill:not(.active){color:#2A1466}
+.field.input-key,.field.input-key.accent-red,.kpi-cell.output-key-profit{border-left-width:1.5px}
+@media(max-width:700px){.header-inner{flex-wrap:wrap}}
+.header .header-inner{padding-inline:20px}
+.header .mode-pill{min-height:44px;min-width:64px;justify-content:center}
+#simpleFlow a{display:inline-flex;align-items:center;min-height:44px}
+.simple-result .simple-next{background:#2A1466!important;color:#fff!important;border-color:#2A1466!important}
+@media(max-width:700px){.brand-text p{display:none}}
+@media print{#simpleFlow{display:none!important}}
+body.is-pro #simpleFlow{display:none!important}
+</style>
 </head>
-<body class="is-pro">
+<body class="is-quick">
+<svg id="glassFilters" aria-hidden="true" width="0" height="0" style="position:absolute"><defs></defs></svg>
 
   <!-- Top Institutional Bar -->
   <div class="top-ribbon no-print">
     <div class="container">
       <div class="ribbon-badge">
-        <span>ISES</span> Instituto de Educación Superior — Laboratorio de Prototipado y Fabricación Digital 3D
-      </div>
+        <span>JZ3D</span> Joaquín Zarza · Impresión 3D</div>
       <div>
         Estándar FDM · Ingeniería Económica & Planificación
       </div>
@@ -1917,16 +1959,16 @@ body.is-pro .pro-only-grid {
   <!-- Main Header -->
   <header class="header no-print">
     <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="Inicio ISES 3D Pro">
+      <a href="#" class="brand-logo" aria-label="Inicio JZ3D">
         <div class="emblem-box">
-          <span>3D</span>
+          <span>JZ</span>
         </div>
         <div class="brand-text">
-          <h1>ISES <span>3D</span> Pro</h1>
+          <h1>JZ<span>3D</span></h1>
           <p>Costos Exactos, Visor STL/3MF, Gantt y Presupuestos Oficiales</p>
         </div>
       </a>
-      <div class="header-actions">
+      <div class="mode-pills mode-pills-header" role="group" aria-label="Elegí una versión"><button type="button" id="headerSimple" aria-pressed="true" class="mode-pill active" onclick="setAppMode('quick')">Simple</button><button type="button" id="headerPro" aria-pressed="false" class="mode-pill" onclick="setAppMode('pro')">Pro</button></div><div class="header-actions">
         <a href="#ganttSection" class="header-btn">Planificador Gantt</a>
         <a href="#scaleSection" class="header-btn">Tabla Comparativa</a>
         <a href="#educacion" class="header-btn">Guía & Fórmulas</a>
@@ -1938,23 +1980,79 @@ body.is-pro .pro-only-grid {
     </div>
   </header>
 
+<main id="simpleFlow" class="simple-only simple-wrap">
+  <h1 class="simple-title">Calculá cuánto cobrar</h1>
+  <p class="simple-intro">Cargá los datos de tu impresión y obtené un precio orientativo.</p>
+  <section class="simple-step">
+  <h2>1. ¿De dónde sale tu pieza?</h2>
+  <div class="simple-choice-row">
+  <button class="simple-choice" aria-pressed="true" onclick="chooseSimpleSource('studio',this)">Bambu Studio (computadora)</button>
+  <button class="simple-choice" aria-pressed="false" onclick="chooseSimpleSource('handy',this)">Bambu Handy (celular)</button>
+  </div>
+  <div id="simpleStudio">
+  <ol class="simple-instructions">
+  <li>Acomodá la pieza y prepará la placa en Bambu Studio.</li>
+  <li>Presioná <strong>Laminar placa</strong>.</li>
+  <li>Exportá la placa preparada: el archivo termina en <strong>.gcode.3mf</strong>.</li>
+  </ol>
+  <div class="simple-drop" id="simpleDrop">Soltá el archivo acá o <label>
+  <u>elegilo desde tu dispositivo</u>
+  <input type="file" accept=".3mf,.gcode,.gco,.stl" hidden onchange="handleFileImport(this.files[0])">
+  </label>
+  </div>
+  </div>
+  <div id="simpleHandy" hidden>
+  <p>Handy no exporta un archivo para cargar acá. Abrí los detalles de la impresión en la app y copiá el tiempo y los gramos que muestra.</p>
+  <label class="simple-field">Tiempo de impresión (horas)<input type="number" id="handyHours" min="0" step="0.1" placeholder="Ej.: 2.5">
+  </label>
+  <label class="simple-field">Filamento (gramos)<input type="number" id="handyGrams" min="0" step="0.1" placeholder="Ej.: 48">
+  </label>
+  <button class="simple-next" onclick="applyHandyData()">Usar estos datos</button>
+  </div>
+  <p id="simpleImportStatus" class="simple-note" aria-live="polite">Todavía no hay datos. Empezá eligiendo un archivo o cargando los valores de Handy.</p>
+  </section>
+  <section class="simple-step">
+  <h2>2. ¿Cuántas copias necesitás?</h2>
+  <label class="simple-field">Cantidad<input type="number" id="simpleQuantity" min="1" step="1" value="1" oninput="syncSimpleQuantity()">
+  </label>
+  <label class="simple-field">¿Cuántas piezas salen en esa impresión?<input type="number" id="simplePieces" min="1" step="1" value="1" oninput="syncSimplePieces()">
+  </label>
+  </section>
+  <section class="simple-step">
+  <h2>3. ¿Para quién es?</h2>
+  <div class="simple-choice-row" role="group" aria-label="Tipo de precio">
+  <button class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('internal',this)">A costo</button>
+  <button class="simple-choice" aria-pressed="true" onclick="chooseSimpleRate('student',this)">Amiga/o o estudiante</button>
+  <button class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('commercial',this)">Para vender</button>
+  </div>
+  </section>
+  <section class="simple-result" aria-live="polite">
+  <h2>Precio orientativo del pedido</h2>
+  <div id="simplePrice" class="simple-price">—</div>
+  <p id="simpleUnit" class="simple-note">
+  </p>
+  <p id="simpleDelivery" class="simple-note">
+  </p>
+  <p class="simple-note">Incluye material, uso de impresora y electricidad. Sin pintura ni terminación adicional.</p>
+  <div id="simpleEstimate" class="simple-warning" hidden>Estimación: este archivo no trae los datos de impresión detallados. El tiempo y el material son aproximados.</div>
+  <div id="simpleDefaults" class="simple-note">
+  </div>
+  <div class="simple-actions">
+  <button class="simple-next" onclick="openWhatsAppModal()">Compartir por WhatsApp</button>
+  <button class="simple-choice" onclick="window.print()">Imprimir / guardar PDF</button>
+  </div>
+  <a href="#" class="simple-pro-link" onclick="setAppMode('pro');return false">Ajustar los valores en Pro</a>
+  </section>
+  </main>
   <!-- Control Banner (Mode Switch, Tariff Profiles & 3D Import Hub) -->
   <div class="controls-banner no-print">
     <div class="container">
       <div class="controls-row">
         <div class="toolbar-left">
-          <div class="mode-pills" role="tablist" aria-label="Modo de calculadora">
-            <button type="button" id="btnModePro" class="mode-pill active pro" onclick="setAppMode('pro')">
-              Modo Profesional
-            </button>
-            <button type="button" id="btnModeQuick" class="mode-pill" onclick="setAppMode('quick')">
-              Modo Rápido
-            </button>
-          </div>
 
           <div class="profile-pills" role="group" aria-label="Perfil de tarifa institucional">
             <button type="button" class="profile-pill" data-profile="internal" onclick="setTariffProfile('internal')" title="Costo puro de reposición sin margen comercial">
-              Interno / Cátedra
+              Al costo
             </button>
             <button type="button" class="profile-pill" data-profile="student" onclick="setTariffProfile('student')" title="Tarifa académica con fondo mínimo de mantenimiento">
               Estudiantil
@@ -2104,7 +2202,7 @@ body.is-pro .pro-only-grid {
             <div class="field-row cols-2">
               <div class="field">
                 <label for="projectName">Nombre del Proyecto / Pieza</label>
-                <input type="text" id="projectName" value="Prototipo Institucional ISES" placeholder="Ej: Carcasa Sensores IoT">
+                <input type="text" id="projectName" value="Proyecto JZ3D" placeholder="Ej: Carcasa Sensores IoT">
               </div>
               <div class="field pro-only">
                 <label for="projectPreset">Plantilla preconfigurada</label>
@@ -2470,8 +2568,8 @@ body.is-pro .pro-only-grid {
           <div class="step-body">
             <div class="field-row cols-2">
               <div class="field">
-                <label for="pdfClientName">Solicitante / Cliente / Cátedra</label>
-                <input type="text" id="pdfClientName" placeholder="Ej: Cátedra Robótica / Juan Pérez">
+                <label for="pdfClientName">Solicitante / Cliente</label>
+                <input type="text" id="pdfClientName" placeholder="Ej: Al costo Robótica / Juan Pérez">
               </div>
               <div class="field">
                 <label for="pdfClientContact">Teléfono / Email del solicitante</label>
@@ -2516,14 +2614,14 @@ body.is-pro .pro-only-grid {
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div>
                 <strong style="font-size: 0.8rem; color: var(--blue-900);">Logo institucional en PDF:</strong>
-                <span id="pdfLogoStatus" style="font-size: 0.76rem; color: var(--text-muted); margin-left: 6px;">Usando emblema ISES oficial</span>
+                <span id="pdfLogoStatus" style="font-size: 0.76rem; color: var(--text-muted); margin-left: 6px;">Usando emblema JZ3D oficial</span>
               </div>
               <div style="display: flex; gap: 8px;">
                 <label class="header-btn" style="position: relative; overflow: hidden;">
                   Subir Logo (PNG/SVG)
                   <input type="file" id="pdfLogoInput" accept="image/*" style="position: absolute; inset: 0; opacity: 0; cursor: pointer;" onchange="handleLogoUpload(this.files[0])">
                 </label>
-                <button type="button" class="btn-reset" onclick="clearCustomLogo()">Usar ISES por defecto</button>
+                <button type="button" class="btn-reset" onclick="clearCustomLogo()">Usar JZ3D por defecto</button>
               </div>
             </div>
           </div>
@@ -2759,7 +2857,7 @@ body.is-pro .pro-only-grid {
           <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--blue-900);"></span>Preparación / Slicing</span>
           <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--red-600);"></span>Placa Impar</span>
           <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--blue-700);"></span>Placa Par</span>
-          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: #059669;"></span>Terminación y Entrega</span>
+          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: #2A1466;"></span>Terminación y Entrega</span>
         </div>
 
         <div class="plate-utilization-alert" id="plateUtilizationAlert"></div>
@@ -2807,7 +2905,7 @@ body.is-pro .pro-only-grid {
   <section id="educacion" class="edu-section no-print">
     <div class="container">
       <div class="edu-heading">
-        <span>Fundamentos Académicos ISES — Cuentas en Vivo</span>
+        <span>Fundamentos Académicos JZ3D — Cuentas en Vivo</span>
         <h2>Ingeniería Económica en Fabricación Aditiva</h2>
         <p>Cada fórmula se actualiza con los valores reales de tu proyecto actual para uso didáctico en clase y presupuestos transparentes.</p>
       </div>
@@ -2815,7 +2913,6 @@ body.is-pro .pro-only-grid {
       <div class="edu-grid">
         <div class="edu-card">
           <div>
-            <div class="edu-card-icon">⚖️</div>
             <h3>Margen vs. Recargo (Markup)</h3>
             <p>Un recargo del 50% sobre el costo genera un margen real de solo <strong>33.3%</strong>. Para obtener un margen neto real sobre la venta, el costo se divide por <code>(1 - Margen)</code>.</p>
           </div>
@@ -2827,7 +2924,6 @@ body.is-pro .pro-only-grid {
 
         <div class="edu-card">
           <div>
-            <div class="edu-card-icon">⚡</div>
             <h3>Fórmula Probabilística de Fallas</h3>
             <p>Si fallás el 10% de las piezas, el reintento también puede fallar un 10%. Dividir por <code>(1 - TasaFalla)</code> refleja la serie geométrica exacta de reposición.</p>
           </div>
@@ -2839,7 +2935,6 @@ body.is-pro .pro-only-grid {
 
         <div class="edu-card">
           <div>
-            <div class="edu-card-icon">⚙️</div>
             <h3>Amortización de Maquinaria</h3>
             <p>La impresora recupera su inversión descontando su valor de reventa dividido las horas productivas estimadas de vida útil más mantenimiento.</p>
           </div>
@@ -2851,7 +2946,6 @@ body.is-pro .pro-only-grid {
 
         <div class="edu-card">
           <div>
-            <div class="edu-card-icon">💡</div>
             <h3>Consumo Eléctrico Real en FDM</h3>
             <p>Una vez precalentada, la cama térmica modula por PWM. Por eso el promedio real en PLA ronda los 110W en lugar del pico máximo de fuente.</p>
           </div>
@@ -2869,13 +2963,13 @@ body.is-pro .pro-only-grid {
     <div class="print-sheet">
       <div class="print-header">
         <div class="print-brand">
-          <img id="printCustomLogoImg" class="print-logo-img" style="display: none;" alt="Logo Institucional">
+          <img id="printCustomLogoImg" class="print-logo-img" style="display: none;" alt="Logo JZ3D">
           <div id="printDefaultLogoSvg" class="emblem-box" style="width: 50px; height: 50px; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
-            <span>ISES</span>
+            <span>JZ3D</span>
           </div>
           <div class="print-logo-text">
-            <h2>INSTITUTO DE EDUCACIÓN SUPERIOR — ISES</h2>
-            <p>Laboratorio de Fabricación Digital & Prototipado 3D</p>
+            <h2>INSTITUTO DE EDUCACIÓN SUPERIOR — JZ3D</h2>
+            <p>JZ3D · Impresión 3D</p>
             <span class="print-doc-badge">PRESUPUESTO TÉCNICO OFICIAL FDM</span>
           </div>
         </div>
@@ -2924,7 +3018,7 @@ body.is-pro .pro-only-grid {
       <div class="print-totals-grid">
         <div>
           <div id="printInternalBox" class="print-internal-box" style="display: none;">
-            <strong style="color: #1e3a8a;">Desglose Técnico Interno (Uso Laboratorio):</strong>
+            <strong style="color: #392078;">Desglose Técnico Interno (Uso de impresión):</strong>
             <div style="margin-top: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px;">
               <span>Material y fallas:</span><strong id="printIntMat">$ 0</strong>
               <span>Máquina y energía:</span><strong id="printIntMac">$ 0</strong>
@@ -2949,7 +3043,7 @@ body.is-pro .pro-only-grid {
             <span>TOTAL PRESUPUESTADO:</span>
             <span id="printTotalAmt">$ 0</span>
           </div>
-          <div class="print-finance-row" style="margin-top: 6px; color: #1e3a8a;">
+          <div class="print-finance-row" style="margin-top: 6px; color: #392078;">
             <span id="printDepositLabel">Seña para iniciar (50%):</span>
             <strong id="printDepositAmt">$ 0</strong>
           </div>
@@ -2961,7 +3055,7 @@ body.is-pro .pro-only-grid {
       </div>
 
       <div class="print-terms">
-        <strong>Condiciones Generales del Servicio — ISES Laboratorio 3D:</strong>
+        <strong>Condiciones Generales del Servicio — JZ3D · Impresión 3D:</strong>
         <ol style="margin-top: 6px; padding-left: 18px; line-height: 1.45;">
           <li id="printClauseFinish"><strong>Tecnología y Acabado:</strong> Las piezas son fabricadas mediante tecnología FDM (adición capa por capa de termoplástico). Se entregan en su acabado natural de fabricación, limpias de soportes mecánicos, <strong>sin pintura ni tratamiento químico superficial</strong>.</li>
           <li><strong>Tolerancias dimensionales:</strong> Tolerancia estándar FDM de ±0.2 mm o ±0.3% según geometría y contracción térmica del polímero.</li>
@@ -2969,7 +3063,7 @@ body.is-pro .pro-only-grid {
           <li><strong>Garantía:</strong> Reposición sin cargo ante cualquier defecto de laminación o falla estructural comprobable dentro de las 48 hs de retiro.</li>
         </ol>
         <div class="print-signatures">
-          <div class="print-sig-line">Firma / Responsable Laboratorio ISES</div>
+          <div class="print-sig-line">Firma / Responsable JZ3D</div>
           <div class="print-sig-line">Conformidad del Solicitante</div>
         </div>
       </div>
@@ -3007,7 +3101,7 @@ body.is-pro .pro-only-grid {
   <!-- Core Scripts -->
   <script>
 // =========================================================================
-// ISES 3D — Native STL, 3MF (ZIP) & G-code Analyzer + WebGL 3D Viewer
+// JZ3D — Native STL, 3MF (ZIP) & G-code Analyzer + WebGL 3D Viewer
 // =========================================================================
 
 const DENSITIES = {
@@ -3284,25 +3378,14 @@ async function parse3MF(buffer) {
   if (sliceInfoName) {
     const sliceXml = await entries[sliceInfoName].getText();
     const doc = new DOMParser().parseFromString(sliceXml, 'text/xml');
-    const metaNodes = doc.querySelectorAll('metadata');
-    let seconds = 0;
-    metaNodes.forEach(m => {
-      if (m.getAttribute('key') === 'prediction') {
-        seconds = parseFloat(m.getAttribute('value')) || 0;
-      }
-    });
-    const filaments = [];
-    doc.querySelectorAll('filament').forEach(f => {
-      const g = parseFloat(f.getAttribute('used_g')) || 0;
-      const type = f.getAttribute('type') || 'PLA';
-      const color = f.getAttribute('color') || '';
-      if (g > 0) filaments.push({ grams: g, type, color });
-    });
+    const metaNodes = [...doc.querySelectorAll('metadata')].map(m=>({key:m.getAttribute('key'),value:m.getAttribute('value')}));
+    const filamentNodes = [...doc.querySelectorAll('filament')].map(f=>({used_g:f.getAttribute('used_g'),type:f.getAttribute('type'),color:f.getAttribute('color')}));
+    const {seconds,filaments,weights} = aggregate3MFMetadata(metaNodes,filamentNodes);
     if (seconds > 0 || filaments.length > 0) {
       slicerData = {
         slicerName: '3MF Laminado (Bambu / Orca / Prusa)',
         seconds,
-        weights: filaments.map(f => f.grams),
+        weights,
         filaments
       };
     }
@@ -3396,7 +3479,7 @@ function generateDemoBracketMesh() {
 
 function loadDemo3DModel() {
   const metrics = generateDemoBracketMesh();
-  activateViewerWithMesh(metrics, 'Soporte_Tecnico_ISES_Demo.stl', 'STL Demo', null);
+  activateViewerWithMesh(metrics, 'Soporte_Tecnico_JZ3D_Demo.stl', 'STL Demo', null);
   showToast('Pieza técnica demo cargada en el Visor 3D.');
 }
 
@@ -3753,16 +3836,17 @@ function applyViewerToCalculator() {
     const totalMins = Math.round(estH * 60);
     byId('printHours').value = Math.floor(totalMins / 60);
     byId('printMinutes').value = totalMins % 60;
-    byId('timeBasis').value = 'unit';
+    byId('timeBasis').value = appMode === 'quick' ? 'plate' : 'unit';
   }
 
-  const rows = $$('#materialsList [data-row="material"]');
+  if (appMode === 'quick') resetSimpleMaterials();
+  const rows = $('#materialsList [data-row="material"]');
   if (rows.length > 0) {
     $('.mat-grams', rows[0]).value = estG.toFixed(1);
-    $('.mat-basis', rows[0]).value = 'unit';
+    $('.mat-basis', rows[0]).value = 'plate';
     const nameInput = $('.mat-name', rows[0]);
     if (nameInput && !nameInput.value.toUpperCase().includes(matKey)) {
-      nameInput.value = matKey + ' Institucional';
+      nameInput.value = matKey + ' JZ3D';
       updateMaterialRowColor(rows[0]);
     }
   }
@@ -3815,6 +3899,7 @@ function setViewerModelHexColor(hex) {
 'use strict';
 
 const STORAGE_KEY = 'ises_3d_calculator_v3';
+const MODE_STORAGE_KEY = 'ises_3d_mode_v1';
 let appMode = 'pro'; // 'pro' or 'quick'
 let activeProfile = 'commercial'; // 'internal' | 'student' | 'commercial' | 'custom'
 let customLogoDataUrl = '';
@@ -3858,8 +3943,8 @@ function formatDuration(hours) {
 // Filament Color Auto-Detection & Card Tinting
 // =========================================================================
 const COLOR_KEYWORDS = [
-  { keys: ['carmesi', 'bordo', 'crimson', 'rojo', 'red', 'escarlata', 'rubi'], hex: '#dc2626', label: 'Rojo' },
-  { keys: ['marino', 'navy', 'azul', 'blue', 'cobalto'], hex: '#1d4ed8', label: 'Azul' },
+  { keys: ['carmesi', 'bordo', 'crimson', 'rojo', 'red', 'escarlata', 'rubi'], hex: '#ef4444', label: 'Rojo' },
+  { keys: ['marino', 'navy', 'azul', 'blue', 'cobalto'], hex: '#3b82f6', label: 'Azul' },
   { keys: ['celeste', 'cyan', 'turquesa', 'aqua', 'sky'], hex: '#0284c7', label: 'Celeste / Cyan' },
   { keys: ['blanco', 'white', 'marfil', 'ivory', 'nieve', 'natural'], hex: '#94a3b8', label: 'Blanco / Natural', isWhite: true },
   { keys: ['negro', 'black', 'carbon', 'grafito', 'mate'], hex: '#1e293b', label: 'Negro' },
@@ -3881,11 +3966,11 @@ function detectColorFromName(nameText) {
       return entry;
     }
   }
-  return { hex: '#1e3a8a', label: 'Estándar', isDefault: true };
+  return { hex: '#392078', label: 'Estándar', isDefault: true };
 }
 
 function hexToRgb(hex) {
-  const clean = (hex || '#1e3a8a').replace('#', '');
+  const clean = (hex || '#392078').replace('#', '');
   if (clean.length !== 6) return { r: 30, g: 58, b: 138 };
   return {
     r: parseInt(clean.slice(0, 2), 16),
@@ -3899,7 +3984,7 @@ function applyTintToMaterialRow(row, hex, labelText, isWhite) {
   if (isWhite) {
     row.style.borderColor = '#cbd5e1';
     row.style.borderLeftColor = '#94a3b8';
-    row.style.background = 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)';
+    row.style.background = 'linear-gradient(135deg, #ffffff 0%, #f6f4f1 100%)';
   } else {
     row.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.38)`;
     row.style.borderLeftColor = `rgb(${r}, ${g}, ${b})`;
@@ -3940,7 +4025,7 @@ function updateMaterialRowColor(row, fromManualPicker = false) {
 // Default Data & Presets
 // =========================================================================
 const defaultMaterials = [
-  { name: 'PLA Rojo Institucional ISES', spoolPrice: 25000, spoolWeight: 1000, grams: 25, basis: 'unit', includesWaste: true, waste: 5 }
+  { name: 'PLA Rojo JZ3D', spoolPrice: 25000, spoolWeight: 1000, grams: 25, basis: 'unit', includesWaste: true, waste: 5 }
 ];
 
 const defaultLabor = [
@@ -3956,15 +4041,15 @@ const defaultExtras = [
 
 const presets = {
   keychain: {
-    name: 'Llavero / Token Institucional',
+    name: 'Llavero / Token JZ3D',
     quantity: 20,
     unitsPerPlate: 5,
     printHours: 2,
     printMinutes: 15,
     timeBasis: 'plate',
     materials: [
-      { name: 'PLA Blanco Institucional', spoolPrice: 25000, spoolWeight: 1000, grams: 12, basis: 'unit', includesWaste: true, waste: 5 },
-      { name: 'PLA Rojo Institucional', spoolPrice: 25000, spoolWeight: 1000, grams: 6, basis: 'unit', includesWaste: true, waste: 5 }
+      { name: 'PLA Blanco JZ3D', spoolPrice: 25000, spoolWeight: 1000, grams: 12, basis: 'unit', includesWaste: true, waste: 5 },
+      { name: 'PLA Rojo JZ3D', spoolPrice: 25000, spoolWeight: 1000, grams: 6, basis: 'unit', includesWaste: true, waste: 5 }
     ],
     labor: [
       { name: 'Slicing y cambio de color', minutes: 15, rate: 4500, apply: 'once' },
@@ -3984,7 +4069,7 @@ const presets = {
     printMinutes: 30,
     timeBasis: 'plate',
     materials: [
-      { name: 'PETG Azul Técnico ISES', spoolPrice: 30000, spoolWeight: 1000, grams: 75, basis: 'unit', includesWaste: true, waste: 5 }
+      { name: 'PETG Azul Técnico JZ3D', spoolPrice: 30000, spoolWeight: 1000, grams: 75, basis: 'unit', includesWaste: true, waste: 5 }
     ],
     labor: [
       { name: 'Preparación de tolerancias y Slicing', minutes: 20, rate: 5000, apply: 'once' },
@@ -4049,16 +4134,18 @@ function updateStepNumbers() {
 
 function setAppMode(mode) {
   appMode = mode === 'quick' ? 'quick' : 'pro';
+  try { localStorage.setItem(MODE_STORAGE_KEY, appMode); } catch (e) { /* mode preference is optional */ }
+  document.getElementById('headerSimple')?.classList.toggle('active', appMode === 'quick');
+  document.getElementById('headerPro')?.classList.toggle('active', appMode === 'pro');
+  document.getElementById('headerSimple')?.setAttribute('aria-pressed', String(appMode === 'quick'));
+  document.getElementById('headerPro')?.setAttribute('aria-pressed', String(appMode === 'pro'));
+  syncSimpleRateChoice();
   if (appMode === 'pro') {
     document.body.classList.remove('is-quick');
     document.body.classList.add('is-pro');
-    byId('btnModePro').classList.add('active');
-    byId('btnModeQuick').classList.remove('active');
   } else {
     document.body.classList.remove('is-pro');
     document.body.classList.add('is-quick');
-    byId('btnModeQuick').classList.add('active');
-    byId('btnModePro').classList.remove('active');
   }
   updateStepNumbers();
   runCalculation();
@@ -4067,7 +4154,7 @@ function setAppMode(mode) {
 
 const TARIFF_PROFILES = {
   internal: {
-    label: 'Uso Interno / Cátedra',
+    label: 'Uso Al costo',
     margin: 0,
     method: 'margin',
     feePct: 0,
@@ -4076,7 +4163,7 @@ const TARIFF_PROFILES = {
     failureRate: 5,
     machineRate: 450,
     laborRateScale: 0, // zero out labor cost for internal educational runs
-    toast: 'Perfil aplicado: Uso Interno / Cátedra (Costo puro de reposición).'
+    toast: 'Perfil aplicado: Uso Al costo (Costo puro de reposición).'
   },
   student: {
     label: 'Tarifa Estudiantil',
@@ -4105,7 +4192,7 @@ const TARIFF_PROFILES = {
 };
 
 function setTariffProfile(profileKey, silent = false) {
-  activeProfile = profileKey;
+  activeProfile = profileKey; syncSimpleRateChoice();
   $$('.profile-pill').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.profile === profileKey);
   });
@@ -4143,7 +4230,7 @@ function updateProfileChip() {
   const chip = byId('resProfileChip');
   if (!chip) return;
   const labels = {
-    internal: 'Cátedra / Interno',
+    internal: 'Al costo',
     student: 'Estudiantil',
     commercial: 'Comercial Externo',
     custom: 'Tarifa Personalizada'
@@ -4201,7 +4288,7 @@ function addMaterialRow(data = {}) {
   row.className = 'dynamic-row';
   row.dataset.row = 'material';
 
-  const name = data.name || 'PLA Azul Institucional';
+  const name = data.name || 'PLA Azul JZ3D';
   const spoolPrice = data.spoolPrice !== undefined ? data.spoolPrice : 25000;
   const spoolWeight = data.spoolWeight !== undefined ? data.spoolWeight : 1000;
   const grams = data.grams !== undefined ? data.grams : 20;
@@ -4664,6 +4751,27 @@ function computeOrderEconomics(snap, overrideQty = null) {
 // =========================================================================
 // Main Calculation Orchestrator
 // =========================================================================
+let simpleHasData=false;
+let simpleEstimateMode=false;
+function chooseSimpleSource(source,button){document.querySelectorAll('#simpleFlow .simple-choice').forEach(b=>{if(b.closest('.simple-choice-row')===button.closest('.simple-choice-row'))b.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');byId('simpleStudio').hidden=source!=='studio';byId('simpleHandy').hidden=source!=='handy'}
+function chooseSimpleRate(profile,button){document.querySelectorAll('#simpleFlow .simple-choice').forEach(b=>{if(b.closest('.simple-choice-row')===button.closest('.simple-choice-row'))b.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');setTariffProfile(profile)}
+function syncSimpleQuantity() {
+  const q=Math.max(1,parseInt(byId('simpleQuantity').value,10)||1);byId('quantity').value=q;if(appMode==='quick'&&simpleHasData){byId('timeBasis').value='plate';$$('#materialsList [data-row="material"]').forEach(row=>$('.mat-basis',row).value='plate')}runCalculation()}
+function initGlassRefraction(){const defs=document.querySelector('#glassFilters defs'),supported=CSS.supports('backdrop-filter','url(#glassProbe) blur(1px)');if(!supported||matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches)return;document.querySelectorAll('.header,.mode-pills,.simple-result').forEach((el,i)=>{el.classList.add('glass-surface');const id='glass-'+i,f=document.createElementNS('http://www.w3.org/2000/svg','filter'),im=document.createElementNS('http://www.w3.org/2000/svg','feImage'),d=document.createElementNS('http://www.w3.org/2000/svg','feDisplacementMap');f.id=id;for(const[k,v]of[['x','0'],['y','0'],['width','100%'],['height','100%'],['color-interpolation-filters','sRGB']])f.setAttribute(k,v);im.setAttribute('result','map');d.setAttribute('in','SourceGraphic');d.setAttribute('in2','map');d.setAttribute('scale','6');d.setAttribute('xChannelSelector','R');d.setAttribute('yChannelSelector','G');f.append(im,d);defs.append(f);const draw=()=>{const r=el.getBoundingClientRect(),w=Math.max(1,Math.ceil(r.width)),h=Math.max(1,Math.ceil(r.height)),rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||12,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),a=x.createImageData(w,h);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const t=Math.max(0,Math.min(1,(rad-Math.min(xx,y,w-1-xx,h-1-y))/16)),p=(y*w+xx)*4;a.data[p]=128+Math.round((xx<w/2?1:-1)*t*18);a.data[p+1]=128+Math.round((y<h/2?1:-1)*t*18);a.data[p+2]=128;a.data[p+3]=255}x.putImageData(a,0,0);im.setAttribute('href',c.toDataURL())};draw();new ResizeObserver(draw).observe(el);el.style.backdropFilter='url(#'+id+') blur(12px) saturate(1.25)';el.style.webkitBackdropFilter=el.style.backdropFilter})}
+function syncSimplePieces() {
+  byId('unitsPerPlate').value=Math.max(1,Math.floor(Number(byId('simplePieces').value)||1));if(simpleHasData)runCalculation()}
+function resetSimpleMaterials() {
+  const rows=$$('#materialsList [data-row="material"]');rows.slice(1).forEach(row=>row.remove());const row=rows[0];$('.mat-grams',row).value=0;$('.mat-basis',row).value='plate';$$('#laborList [data-demo], #extrasList [data-demo]').forEach(row=>row.remove())}
+function applyHandyData() {
+  const h=Math.max(0,Number(byId('handyHours').value)||0),g=Math.max(0,Number(byId('handyGrams').value)||0);if(!h||!g){byId('simpleImportStatus').textContent='Completá el tiempo y los gramos que muestra Handy.';return}resetSimpleMaterials();byId('unitsPerPlate').value=Math.max(1,Math.floor(Number(byId('simplePieces').value)||1));byId('printHours').value=Math.floor(h);byId('printMinutes').value=Math.round((h%1)*60);byId('timeBasis').value='plate';const row=$$('#materialsList [data-row="material"]')[0];$('.mat-grams',row).value=g;$('.mat-basis',row).value='plate';simpleHasData=true;simpleEstimateMode=false;byId('simpleImportStatus').textContent='Datos de Handy cargados para una impresión.';runCalculation()}
+function syncSimpleRateChoice(){const row=document.querySelectorAll('#simpleFlow .simple-choice-row')[1];if(!row)return;const shown=activeProfile==='internal'?'internal':activeProfile==='student'?'student':'commercial';row.querySelectorAll('.simple-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+shown+"'"))))}
+function updateSimpleResult(c){syncSimpleRateChoice();if(!c||!simpleHasData||appMode!=='quick')return;document.body.classList.add('simple-ready');byId('simplePrice').textContent=money(c.finalPrice);byId('simpleUnit').textContent=money(c.unitPrice)+' por pieza \u00b7 '+c.quantity+' '+(c.quantity===1?'copia':'copias');byId('simpleDelivery').textContent='Entrega estimada: '+c.leadText+' ('+c.etaText+').';byId('simpleEstimate').hidden=!simpleEstimateMode;byId('simpleDefaults').textContent='Valores asumidos: PLA, impresora y energ\u00eda con valores est\u00e1ndar; '+(TARIFF_PROFILES[activeProfile]?.label||'personalizada')+'. Pod\u00e9s ajustarlos en Pro.'+($$('#laborList [data-row], #extrasList [data-row]').length?' Suma la mano de obra y los extras cargados en Pro.':'')}
+function aggregate3MFMetadata(metaNodes, filamentNodes) {
+  const seconds=metaNodes.reduce((sum,m)=>sum+(m.key==='prediction'?(parseFloat(m.value)||0):0),0);
+  const merged=new Map();
+  filamentNodes.forEach(f=>{const grams=parseFloat(f.used_g)||0;if(grams<=0)return;const type=f.type||'PLA',color=f.color||'',key=type+'|'+color,item=merged.get(key)||{grams:0,type,color};item.grams+=grams;merged.set(key,item)});
+  const filaments=[...merged.values()];return {seconds,filaments,weights:filaments.map(f=>f.grams)};
+}
 function runCalculation() {
   markCustomProfileIfNeeded();
   updatePricingMethodLabel();
@@ -4783,6 +4891,7 @@ function runCalculation() {
     materialsSummary: snap.materials.map(m => m.name).join(' + ')
   };
 
+  updateSimpleResult(lastCalc);
   renderScaleTable(snap);
   updateLiveFormulas(snap, c);
   populatePrintSheet(lastCalc);
@@ -4886,7 +4995,7 @@ function renderGanttPlanner(c) {
   const setupPct = (setupH / totalSpan) * 100;
   lanesHtml += `
     <div class="gantt-lane">
-      <div class="gantt-lane-label">📐 Preparación / CAD</div>
+      <div class="gantt-lane-label"> Preparación / CAD</div>
       <div class="gantt-track">
         <div class="gantt-bar setup" style="left: 0%; width: ${Math.max(3, setupPct)}%;" title="Preparación y Slicing: ${formatDuration(setupH)}">
           Setup (${formatDuration(setupH)})
@@ -4911,7 +5020,7 @@ function renderGanttPlanner(c) {
     });
     lanesHtml += `
       <div class="gantt-lane">
-        <div class="gantt-lane-label">🖨️ Impresora #${idx + 1}</div>
+        <div class="gantt-lane-label"> Impresora #${idx + 1}</div>
         <div class="gantt-track">${barsHtml}</div>
       </div>
     `;
@@ -4922,7 +5031,7 @@ function renderGanttPlanner(c) {
   const postWidthPct = (postH / totalSpan) * 100;
   lanesHtml += `
     <div class="gantt-lane">
-      <div class="gantt-lane-label">📦 Terminación / Control</div>
+      <div class="gantt-lane-label"> Terminación / Control</div>
       <div class="gantt-track">
         <div class="gantt-bar post" style="left: ${postLeftPct}%; width: ${Math.max(3, postWidthPct)}%;"
              title="Post-procesado y control de calidad: ${formatDuration(postH)}">
@@ -4959,7 +5068,7 @@ function renderScaleTable(snap) {
 
     html += `
       <tr class="${isCurrent ? 'current-qty-row' : ''}" onclick="applyScaleQuantity(${q})">
-        <td class="text-col">${q} ${q === 1 ? 'unidad' : 'unidades'} ${isCurrent ? '★ Actual' : ''}</td>
+        <td class="text-col">${q} ${q === 1 ? 'unidad' : 'unidades'} ${isCurrent ? ' Actual' : ''}</td>
         <td>${res.plates} ${res.plates === 1 ? 'placa' : 'placas'}</td>
         <td>${formatDuration(res.totalPrintHours)}</td>
         <td>${money(res.unitCost)}</td>
@@ -5035,7 +5144,7 @@ function clearCustomLogo() {
   updatePrintLogoPreview();
   if (lastCalc) populatePrintSheet(lastCalc);
   scheduleSave();
-  showToast('Restaurado el emblema vectorial ISES.');
+  showToast('Restaurado el emblema vectorial JZ3D.');
 }
 
 function updatePrintLogoPreview() {
@@ -5050,7 +5159,7 @@ function updatePrintLogoPreview() {
   } else {
     customImg.style.display = 'none';
     defaultSvg.style.display = 'flex';
-    if (statusEl) statusEl.textContent = 'Usando emblema ISES oficial';
+    if (statusEl) statusEl.textContent = 'Usando emblema JZ3D oficial';
   }
 }
 
@@ -5068,7 +5177,7 @@ function populatePrintSheet(c) {
   const showInternal = byId('pdfShowInternalCosts').checked;
 
   byId('printDate').textContent = dateStr;
-  byId('printId').textContent = 'ISES-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + String(c.quantity).padStart(2, '0');
+  byId('printId').textContent = 'JZ3D-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + String(c.quantity).padStart(2, '0');
   byId('printValidity').textContent = validityDays + ' días corridos';
 
   byId('printClientName').textContent = clientName;
@@ -5116,6 +5225,7 @@ function populatePrintSheet(c) {
 // Unified File Importer (STL, 3MF, G-Code)
 // =========================================================================
 function applySlicerMetadataToCalc(slicerData, fileName) {
+  if (appMode === 'quick') resetSimpleMaterials();
   if (slicerData.seconds > 0) {
     const hrs = Math.floor(slicerData.seconds / 3600);
     let mins = Math.round((slicerData.seconds % 3600) / 60);
@@ -5130,10 +5240,13 @@ function applySlicerMetadataToCalc(slicerData, fileName) {
   }
 
   if (slicerData.weights && slicerData.weights.length > 0) {
+    const rows = $$('#materialsList [data-row="material"]');
+    rows.slice(1).forEach(row => row.remove());
     while ($$('#materialsList [data-row="material"]').length < slicerData.weights.length) {
       addMaterialRow({ name: 'PLA Color ' + ($$('#materialsList [data-row="material"]').length + 1), basis: 'plate', includesWaste: true });
     }
     $$('#materialsList [data-row="material"]').forEach((row, i) => {
+      if (slicerData.weights[i] === undefined) { $('.mat-grams', row).value = 0; return; }
       if (slicerData.weights[i] !== undefined) {
         $('.mat-grams', row).value = slicerData.weights[i];
         $('.mat-basis', row).value = 'plate';
@@ -5156,12 +5269,15 @@ function applySlicerMetadataToCalc(slicerData, fileName) {
     });
   }
 
-  const cleanName = fileName.replace(/\.(gcode|gco|3mf|txt)$/i, '').replace(/[_-]+/g, ' ');
+  byId('unitsPerPlate').value = Math.max(1, Math.floor(Number(byId('simplePieces').value) || 1));
+  const cleanName = fileName.replace(/\.(gcode\.3mf|gcode|gco|3mf|txt)$/i, '').replace(/[_-]+/g, ' ');
   if (cleanName) byId('projectName').value = cleanName;
 
+  simpleHasData = true; simpleEstimateMode = false;
+  byId('simpleImportStatus').textContent = 'Datos de impresi\u00f3n le\u00eddos desde el archivo.';
   const totalG = (slicerData.weights || []).reduce((a, b) => a + b, 0);
   byId('gcodeStatusText').innerHTML =
-    `<strong style="color: #059669;">✔ ¡Leído con éxito!</strong> ${escapeHtml(slicerData.slicerName)}. Tiempo: ${formatDuration(slicerData.seconds / 3600)} · Filamento: ${dec(totalG, 1)} g.`;
+    `<strong style="color: #2A1466;"> ¡Leído con éxito!</strong> ${escapeHtml(slicerData.slicerName)}. Tiempo: ${formatDuration(slicerData.seconds / 3600)} · Filamento: ${dec(totalG, 1)} g.`;
   runCalculation();
   showToast('Datos importados automáticamente a la calculadora.');
 }
@@ -5190,7 +5306,9 @@ async function handleFileImport(file) {
       const buf = await file.arrayBuffer();
       const metrics = parseSTL(buf);
       activateViewerWithMesh(metrics, file.name, 'STL', null);
-      status.innerHTML = `<strong style="color: #1d4ed8;">✔ Modelo STL cargado en Visor 3D.</strong> Dimensiones: ${dec(metrics.bbox.dx, 1)}×${dec(metrics.bbox.dy, 1)}×${dec(metrics.bbox.dz, 1)} mm · Volumen: ${dec(metrics.volumeCm3, 1)} cm³.`;
+      simpleEstimateMode = true; simpleHasData = true; updateViewerEstimation(); applyViewerToCalculator();
+      byId('simpleImportStatus').textContent = 'Este archivo no trae los datos de impresi\u00f3n. Mostramos una estimaci\u00f3n basada en la geometr\u00eda.';
+      status.innerHTML = `<strong style="color: #5B21E6;"> Modelo STL cargado en Visor 3D.</strong> Dimensiones: ${dec(metrics.bbox.dx, 1)}×${dec(metrics.bbox.dy, 1)}×${dec(metrics.bbox.dz, 1)} mm · Volumen: ${dec(metrics.volumeCm3, 1)} cm³.`;
       showToast('STL visualizado. Revisá la estimación y tocá "Aplicar a calculadora".');
       return;
     }
@@ -5204,7 +5322,10 @@ async function handleFileImport(file) {
       if (slicerData && (slicerData.seconds > 0 || slicerData.weights.length > 0)) {
         applySlicerMetadataToCalc(slicerData, file.name);
       } else if (meshMetrics) {
-        status.innerHTML = `<strong style="color: #1d4ed8;">✔ Modelo 3MF cargado en Visor 3D.</strong> Volumen: ${dec(meshMetrics.volumeCm3, 1)} cm³. Ajustá el relleno y aplicá la estimación.`;
+        simpleEstimateMode = true; simpleHasData = true;
+        updateViewerEstimation(); applyViewerToCalculator();
+        byId('simpleImportStatus').textContent = 'Este archivo no trae los datos de impresi\u00f3n. Mostramos una estimaci\u00f3n basada en la geometr\u00eda.';
+        status.innerHTML = `<strong style="color: #5B21E6;"> Modelo 3MF cargado en Visor 3D.</strong> Volumen: ${dec(meshMetrics.volumeCm3, 1)} cm³. Ajustá el relleno y aplicá la estimación.`;
         showToast('3MF cargado en Visor 3D.');
       } else {
         status.textContent = 'El archivo .3mf no contenía geometría ni metadatos de laminado legibles.';
@@ -5274,24 +5395,24 @@ function updateWhatsAppText() {
     : `• Piezas entregadas en acabado natural de impresión (*sin pintura ni post-procesado químico*).`;
 
   const text =
-`🏛️ *PRESUPUESTO DE IMPRESIÓN 3D — ISES*
-📅 *Fecha:* ${dateStr}
-👤 *Cliente:* ${client}
+` *PRESUPUESTO DE IMPRESIÓN 3D — JZ3D*
+ *Fecha:* ${dateStr}
+ *Cliente:* ${client}
 ───────────────────────
-📦 *Proyecto:* ${c.projectName}
-🔢 *Cantidad:* ${c.quantity} unidades
-⏱️ *Plazo estimado:* ${deliveryLine}
-⚖️ *Material:* ${dec(c.totalGrams, 1)} g (${c.materialsSummary})
+ *Proyecto:* ${c.projectName}
+ *Cantidad:* ${c.quantity} unidades
+ *Plazo estimado:* ${deliveryLine}
+ *Material:* ${dec(c.totalGrams, 1)} g (${c.materialsSummary})
 
-💰 *INVERSIÓN TOTAL:* ${money(c.finalPrice)}
-🏷️ *Precio unitario:* ${money(c.unitPrice)} c/u
-${depositPct > 0 ? `💳 *Seña (${depositPct}%):* ${money(depositAmt)}\n` : ''}───────────────────────
-📌 *Condiciones técnicas del servicio:*
-• Tecnología FDM de alta precisión (estándar ISES).
+ *INVERSIÓN TOTAL:* ${money(c.finalPrice)}
+ *Precio unitario:* ${money(c.unitPrice)} c/u
+${depositPct > 0 ? ` *Seña (${depositPct}%):* ${money(depositAmt)}\n` : ''}───────────────────────
+ *Condiciones técnicas del servicio:*
+• Tecnología FDM de alta precisión (estándar JZ3D).
 ${finishClause}
 • Validez de la cotización: ${byId('pdfValidityDays').value || 7} días corridos.
 
-_Laboratorio de Fabricación Digital 3D — ISES_`;
+_JZ3D — JZ3D_`;
 
   byId('waPreviewText').textContent = text;
 }
@@ -5314,7 +5435,7 @@ function copyTechnicalSummary() {
   if (!lastCalc) runCalculation();
   const c = lastCalc;
   const summary =
-`FICHA TÉCNICA Y ECONÓMICA ISES 3D
+`FICHA TÉCNICA Y ECONÓMICA JZ3D
 =================================
 Proyecto: ${c.projectName}
 Perfil de tarifa: ${TARIFF_PROFILES[activeProfile]?.label || 'Personalizada'}
@@ -5332,7 +5453,7 @@ Costo Puro Producción: ${money(c.totalCost)} (${money(c.unitCost)}/u)
 Precio Sugerido: ${money(c.finalPrice)} (${money(c.unitPrice)}/u)
 Beneficio Neto: ${money(c.profit)} (Margen: ${dec(c.actualMargin, 1)}%)
 Tier No Perder: ${money(c.minimumPrice)} | Tier Premium: ${money(c.premiumPrice)}
-Generado por ISES 3D Pro.`;
+Generado por JZ3D.`;
 
   navigator.clipboard.writeText(summary).then(() => {
     showToast('Ficha técnica copiada al portapapeles.');
@@ -5373,6 +5494,7 @@ function saveState() {
     const state = {
       appMode,
       activeProfile,
+      demoRows: $$('#laborList [data-row], #extrasList [data-row]').map(row => row.dataset.demo === '1'),
       customLogoDataUrl: customLogoDataUrl.length < 350000 ? customLogoDataUrl : '',
       pdfIncludeFinish: byId('pdfIncludeFinish').checked,
       pdfShowInternalCosts: byId('pdfShowInternalCosts').checked,
@@ -5385,7 +5507,7 @@ function saveState() {
         basis: $('.mat-basis', row).value,
         includesWaste: $('.mat-includes-waste', row)?.checked ?? true,
         waste: $('.mat-waste', row)?.value || 5,
-        colorHex: $('.mat-color-swatch', row)?.value || '#dc2626',
+        colorHex: $('.mat-color-swatch', row)?.value || '#5B21E6',
         customColor: row.dataset.customColor === 'true'
       })),
       labor: $$('#laborList [data-row="labor"]').map(row => ({
@@ -5450,10 +5572,12 @@ function restoreState() {
     (state.materials && state.materials.length ? state.materials : defaultMaterials).forEach(m => addMaterialRow(m));
 
     byId('laborList').innerHTML = '';
-    (state.labor && state.labor.length ? state.labor : defaultLabor).forEach(l => addLaborRow(l));
+    (Array.isArray(state.labor) ? state.labor : defaultLabor).forEach(l => addLaborRow(l));
 
     byId('extrasList').innerHTML = '';
-    (state.extras && state.extras.length ? state.extras : defaultExtras).forEach(e => addExtraRow(e));
+    (Array.isArray(state.extras) ? state.extras : defaultExtras).forEach(e => addExtraRow(e));
+
+    $$('#laborList [data-row], #extrasList [data-row]').forEach((row, i) => { if (state.demoRows?.[i]) row.dataset.demo = '1'; });
 
     if (state.activeProfile) {
       activeProfile = state.activeProfile;
@@ -5463,7 +5587,7 @@ function restoreState() {
       updateProfileChip();
     }
 
-    if (state.appMode) setAppMode(state.appMode);
+
     toggleMachineFields();
     togglePdfFinishFields();
   } catch (err) {
@@ -5479,18 +5603,19 @@ function initDefaultRows() {
   defaultMaterials.forEach(m => addMaterialRow(m));
   defaultLabor.forEach(l => addLaborRow(l));
   defaultExtras.forEach(e => addExtraRow(e));
+  $$('#laborList [data-row], #extrasList [data-row]').forEach(row => row.dataset.demo = '1');
   toggleMachineFields();
   togglePdfFinishFields();
   updateStepNumbers();
 }
 
 function resetCalculator() {
-  if (!confirm('¿Restablecer todos los campos a los valores de fábrica del laboratorio ISES?')) return;
+  if (!confirm('¿Restablecer todos los campos a los valores de fábrica del JZ3D?')) return;
   localStorage.removeItem(STORAGE_KEY);
   customLogoDataUrl = '';
   updatePrintLogoPreview();
 
-  byId('projectName').value = 'Prototipo Institucional ISES';
+  byId('projectName').value = 'Proyecto JZ3D';
   byId('projectPreset').value = 'custom';
   byId('quantity').value = 10;
   byId('unitsPerPlate').value = 5;
@@ -5553,8 +5678,18 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  initGlassRefraction();
   restoreState();
+  const savedMode=localStorage.getItem(MODE_STORAGE_KEY) || (localStorage.getItem(STORAGE_KEY) ? 'pro' : 'quick');
+  if (!localStorage.getItem(STORAGE_KEY)) { byId('quantity').value=1; setTariffProfile('student', true); }
+  else byId('simpleQuantity').value=byId('quantity').value;
+  setAppMode(savedMode==='pro'?'pro':'quick');
   runCalculation();
+  byId('calcForm').addEventListener('input', e => { delete e.target.closest('[data-row]')?.dataset.demo; });
+  const simpleDrop=byId('simpleDrop');
+  ['dragenter','dragover'].forEach(ev=>simpleDrop?.addEventListener(ev,e=>{e.preventDefault();simpleDrop.style.background='#f7f4fd';}));
+  ['dragleave','drop'].forEach(ev=>simpleDrop?.addEventListener(ev,e=>{e.preventDefault();simpleDrop.style.background='';}));
+  simpleDrop?.addEventListener('drop',e=>{if(e.dataTransfer?.files?.[0])handleFileImport(e.dataTransfer.files[0]);});
 });
 
   </script>
