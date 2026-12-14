@@ -21,10 +21,11 @@ La calculadora abre en **Simple** para orientar a quien recién empieza: permite
 
 ### 2. Selector de Perfiles de Tarifa y Modo Dual
 - **Simple** es la entrada guiada para datos de Bambu Studio o Bambu Handy; **Pro** mantiene los parámetros y herramientas técnicas.
-- **Perfiles de Tarifa**:
+- **Tipos de precio**:
   - **Al costo**: Costo puro de reposición sin margen ni mano de obra comercial.
-  - **Tarifa Estudiantil**: Margen reducido para fondo de mantenimiento y reposición.
-  - **Comercial Externo**: Margen completo, amortización de equipamiento, mano de obra y comisiones.
+  - **Cliente frecuente**: 25% de margen.
+  - **Amigos y familia**: 15% de margen y media mano de obra.
+  - **Precio normal**: Margen completo, amortización de equipamiento, mano de obra y comisiones.
   - **Personalizado**: Ajuste manual libre.
 
 ### 3. Filamentos con Color Dinámico y Casilleros Destacados

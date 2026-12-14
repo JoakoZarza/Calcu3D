@@ -7,1709 +7,280 @@
   <meta name="description" content="Calculadora de costos y presupuestos para impresión 3D FDM de JZ3D, Joaquín Zarza.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-:root {
-  /* Institutional Colors: Blanco (1), Rojo (2), Azul (3) */
-  --white: #ffffff;
-  --bg-canvas: #f6f4f1;
-  --bg-surface: #ffffff;
-  --bg-alt: #eeebf5;
-  --border-color: #d8d3e2;
-  --border-hover: #aaa1bc;
+/* JZ3D · ultravioleta profundo, vidrio con refracción, lima para el precio, mostaza para avisos */
+:root{
+  color-scheme:dark;
+  --bg:#0f0824;--panel:#1c1140;--panel-2:#261857;--line:rgba(201,184,255,.18);--line-2:rgba(201,184,255,.34);
+  --ink:#f5f2ff;--muted:#bfb4e0;--uv:#5b21e6;--uv-soft:#c4b0ff;--lime:#b8f02a;--mustard:#e1a60f;--on-lime:#142100;
+  --glass:rgba(38,22,86,.46);
+  --r-s:10px;--r-m:16px;--r-l:28px;
+  --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;--text:'Figtree',system-ui,sans-serif;
+  /* nombres que todavía usan el HTML y el script */
+  --white:#fff;--bg-surface:var(--panel);--bg-alt:var(--panel-2);--border-color:var(--line);--text-main:var(--ink);--text-muted:var(--muted);
+  --blue-900:var(--ink);--blue-800:var(--uv-soft);--blue-700:#8b5cf6;--blue-600:var(--uv-soft);--red-600:var(--mustard);--radius-md:var(--r-s);
+  --cat-material:#b8f02a;--cat-machine:#8b5cf6;--cat-energy:#56c7e8;--cat-labor:#e1a60f;--cat-extras:#f08bd0;--cat-overhead:#c4b0ff;--cat-fees:#8a80a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font:400 1rem/1.55 var(--text);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+/* dos aros de bobina apenas visibles: le dan algo que doblar al vidrio sin competir con el contenido */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at 94% 8%,transparent 0 179px,rgba(139,92,246,.16) 180px 250px,transparent 251px),
+  radial-gradient(circle at 2% 96%,transparent 0 149px,rgba(139,92,246,.12) 150px 200px,transparent 201px)}
+h1,h2,h3,.step-title,.price-hero-val,.simple-price{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--uv-soft);text-underline-offset:3px}
+button,label[for],summary,.gcode-btn{cursor:pointer}
+::selection{background:var(--lime);color:var(--on-lime)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
 
-  /* Primary Brand: Rojo JZ3D */
-  --red-600: #5B21E6;
-  --red-700: #4317ad;
-  --red-800: #2A1466;
-  --red-500: #7650db;
-  --red-100: #eee8fb;
-  --red-50: #f7f4fd;
+/* controles */
+input:not([type=checkbox]):not([type=color]):not([type=file]),select,textarea{width:100%;min-height:46px;padding:10px 14px;background:rgba(9,4,24,.55);border:1px solid var(--line-2);border-radius:var(--r-s);font-variant-numeric:tabular-nums;caret-color:var(--lime)}
+input:focus,select:focus,textarea:focus{border-color:var(--lime);outline:none}
+input::placeholder{color:#9a8fc0}
+option{background:var(--panel)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--lime)}
+.header-btn,.btn-action,.btn-add-row,.btn-reset,.btn-demo-3d,.btn-apply-viewer,.btn-apply-qty,.gcode-btn,.viewer-ctrl-btn,.btn-remove-row,.simple-next,.simple-choice,.btn-close-modal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border:1px solid var(--line-2);border-radius:var(--r-s);background:rgba(255,255,255,.05);font-weight:600;font-size:.92rem;text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
+.header-btn:hover,.btn-action:hover,.btn-add-row:hover,.btn-reset:hover,.btn-demo-3d:hover,.viewer-ctrl-btn:hover,.btn-remove-row:hover,.simple-choice:hover{background:rgba(255,255,255,.11);border-color:var(--uv-soft)}
+button:active,.gcode-btn:active{transform:scale(.98)}
+.simple-next,.btn-whatsapp,.btn-apply-viewer,.gcode-btn{background:var(--lime);border-color:var(--lime);color:var(--on-lime);font-weight:700}
+.simple-next:hover,.btn-whatsapp:hover,.btn-apply-viewer:hover,.gcode-btn:hover{background:#c9ff45}
+.btn-reset,.btn-remove-row,.viewer-ctrl-btn,.btn-apply-qty{min-height:36px;padding:5px 12px;font-size:.8rem}
+.gcode-btn{position:relative}
+.gcode-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 
-  /* Secondary Brand: Azul Técnico / Académico JZ3D */
-  --blue-900: #2A1466;
-  --blue-800: #392078;
-  --blue-700: #5B21E6;
-  --blue-600: #6440b4;
-  --blue-500: #7650db;
-  --blue-100: #eee8fb;
-  --blue-50: #f7f4fd;
+/* vidrio */
+.header,.simple-result,.simple-form,.price-hero{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.glass-surface{box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.38),inset 0 -1px rgba(255,255,255,.12),inset 0 0 22px rgba(196,176,255,.14)}
 
-  /* Neutral Text & Shadows */
-  --text-main: #211a2d;
-  --text-muted: #554d61;
-  --text-dim: #6b6375;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
-  --shadow-lg: 0 10px 25px -5px rgb(15 23 42 / 0.1), 0 4px 10px -4px rgb(15 23 42 / 0.06);
-  --shadow-red: 0 4px 14px 0 rgba(220, 38, 38, 0.25);
-  --shadow-blue: 0 4px 14px 0 rgba(30, 58, 138, 0.18);
+/* barra superior */
+.header{position:sticky;top:10px;z-index:50;width:calc(100% - 20px);max-width:1240px;margin:10px auto 0;border-radius:var(--r-l)}
+.header-inner{display:flex;align-items:center;gap:14px;padding:10px 14px}
+.brand-logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
+.emblem-box{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--on-lime);font:800 1rem var(--display)}
+.brand-text h1{font-size:1.45rem;line-height:1}
+.brand-text h1 span{color:var(--lime)}
+.brand-text p{display:none}
+.header-actions{display:flex;gap:8px}
+.header-actions .header-btn{background:transparent;border-color:transparent}
+.header-actions .header-btn:hover{background:rgba(255,255,255,.1)}
+body.is-quick .header-actions{display:none}
+.header .mode-pills{flex:none;flex-wrap:nowrap}
+.mode-pills,.profile-pills{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(9,4,24,.5);border:1px solid var(--line);flex-wrap:wrap}
+.mode-pill,.profile-pill{min-height:40px;min-width:76px;padding:6px 16px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:.9rem}
+.mode-pill.active,.profile-pill.active{background:var(--uv);color:#fff}
 
-  /* Breakdown Palette */
-  --cat-material: #5B21E6;
-  --cat-machine: #2A1466;
-  --cat-energy: #8b70c6;
-  --cat-labor: #E1A60F;
-  --cat-extras: #7852c6;
-  --cat-overhead: #49377b;
-  --cat-fees: #64748b;
+/* modo simple */
+.simple-only{display:none}
+body.is-quick .simple-only{display:block}
+body.is-quick :is(.controls-banner,.main-grid,.tech-panel-section,.edu-section){display:none}
+.simple-wrap{max-width:1060px;margin:0 auto;padding:40px 20px 120px}
+.simple-title{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;font-weight:800}
+.simple-intro{color:var(--muted);margin-top:10px;font-size:1.05rem;max-width:52ch}
+.simple-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.simple-form,.simple-result{border-radius:var(--r-l);padding:28px}
+.simple-step+.simple-step{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.simple-step h2{font-size:1.25rem;margin-bottom:14px}
+.simple-choice-row{display:flex;gap:8px;flex-wrap:wrap}
+.simple-choice-row .simple-choice{flex:1 1 150px}
+.simple-choice[aria-pressed=true]{background:var(--uv);border-color:var(--uv-soft);color:#fff}
+.simple-instructions{margin:16px 0 14px 1.2em;color:var(--muted);font-size:.95rem}
+.simple-instructions strong{color:var(--ink)}
+.simple-drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:28px 18px;border:2px dashed var(--line-2);border-radius:var(--r-m);background:rgba(9,4,24,.35)}
+.simple-drop.dragover{border-color:var(--lime);background:rgba(184,240,42,.1)}
+.simple-drop strong{font:700 1.15rem var(--display)}
+#simpleHandy p{color:var(--muted);margin:16px 0;font-size:.95rem}
+.simple-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.simple-field{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-weight:600;font-size:.92rem}
+.stepper{display:flex;gap:6px}
+.stepper input{text-align:center;font-size:1.15rem;font-weight:700;min-width:0;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.stepper .simple-choice{width:46px;flex:none;padding:0;font-size:1.3rem}
+.simple-note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.simple-result{position:sticky;top:96px}
+.simple-result h2{font-size:1.1rem}
+.simple-empty{color:var(--muted);margin-top:12px;max-width:34ch}
+.simple-filled{display:none}
+body.simple-ready .simple-filled{display:block}
+body.simple-ready .simple-empty{display:none}
+.simple-price{font-size:clamp(3rem,7vw,4.4rem);line-height:1.05;font-weight:800;color:var(--lime);margin-top:6px;font-variant-numeric:tabular-nums}
+#simpleUnit{color:var(--ink);font-size:1.05rem;margin-top:4px}
+.simple-warning{margin-top:14px;padding:12px 14px;border-radius:var(--r-s);background:rgba(225,166,15,.16);border:1px solid var(--mustard);color:#ffe2a0;font-size:.9rem}
+.simple-actions{display:grid;gap:8px;margin-top:20px}
+.simple-pro-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+.simple-bar{display:none}
+.simple-bar.covered{visibility:hidden}
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-}
+/* modo pro */
+.controls-banner{padding:22px 0 0}
+.controls-row,.toolbar-left{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.status-pill{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.import-hub{margin-top:16px;padding:20px;border:1px dashed var(--line-2);border-radius:var(--r-l);background:rgba(28,17,64,.82)}
+.import-hub.dragover{border-color:var(--lime)}
+.import-hub-top,.gcode-info,.gcode-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.import-hub-top{justify-content:space-between}
+.gcode-info{flex:1;min-width:260px;flex-wrap:nowrap}
+.gcode-icon,.tech-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:var(--r-s);background:var(--panel-2);color:var(--uv-soft)}
+.gcode-text strong{display:block}
+.gcode-text p{font-size:.85rem;color:var(--muted)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:22px;align-items:start}
+.sticky-panel{position:sticky;top:92px;max-height:calc(100vh - 104px);overflow:auto;border-radius:var(--r-l);scrollbar-color:var(--uv) transparent}
+.step-card,.tech-card,.results-card,.edu-card{background:rgba(28,17,64,.92);border:1px solid var(--line);border-radius:var(--r-m)}
+.step-card{margin-bottom:14px}
+.step-header{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px}
+summary::-webkit-details-marker{display:none}
+.step-title-wrap{display:flex;gap:14px;align-items:center}
+.step-num{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--mustard);color:#1f1500;font-weight:800}
+.step-title{font-size:1.1rem;font-weight:700}
+.step-subtitle{font-size:.84rem;color:var(--muted)}
+.step-chevron{display:flex;transition:transform .2s}
+.step-card[open] .step-chevron{transform:rotate(180deg)}
+.step-body{padding:4px 20px 22px}
+.field-row{display:grid;gap:14px;margin-bottom:14px}
+.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:.84rem;font-weight:600}
+.field-help{font-size:.76rem;color:var(--muted)}
+.field.input-key label{color:var(--uv-soft)}
+.key-dot{display:none}
+.input-group{display:flex;align-items:center;position:relative}
+.input-affix{position:absolute;font-size:.82rem;color:var(--muted);pointer-events:none}
+.input-affix.prefix{left:12px}
+.input-affix.suffix{right:12px}
+.input-group input.has-prefix{padding-left:28px}
+.input-group input.has-suffix{padding-right:52px}
+.equation-box,.edu-live-calc,.edu-formula,#amortizationResultText{padding:12px 14px;border-radius:var(--r-s);background:rgba(9,4,24,.55);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.dynamic-list{display:grid;gap:12px;margin-bottom:12px}
+.dynamic-row{padding:16px;border:1px solid var(--line-2);border-radius:var(--r-m);background:rgba(9,4,24,.3)}
+.dynamic-row-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.mat-title-badge{display:flex;align-items:center;gap:10px;font-weight:700}
+.mat-color-swatch{width:30px;height:30px;border:0;border-radius:50%;background:none;cursor:pointer}
+.mat-color-tag{font-size:.75rem;padding:2px 10px;border:1px solid var(--line-2);border-radius:99px}
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* resultado pro */
+.results-card{overflow:hidden}
+.price-hero{margin:10px;padding:20px;border-radius:var(--r-m)}
+.price-hero-top,.price-hero-sub,.breakdown-header,.breakdown-row,.logistics-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price-hero-label{font-weight:600}
+.profile-active-chip,.margin-badge,.savings-pill,.viewer-badge{font-size:.75rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line-2)}
+.price-hero-val{font-size:clamp(2.4rem,4vw,3rem);font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.kpi-cell{padding:12px 20px;background:var(--panel)}
+.kpi-title,.tier-name,.gantt-kpi span,.v-metric span{font-size:.76rem;color:var(--muted)}
+.kpi-number,.tier-val,.gantt-kpi strong,.v-metric strong{display:block;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.kpi-number.green{color:var(--lime)}
+.kpi-number.negative{color:#ff8b8b}
+.breakdown-section,.tiers-section,.logistics-section,.results-actions{padding:16px 20px;border-bottom:1px solid var(--line);font-size:.88rem}
+.breakdown-bar{display:flex;height:10px;margin:10px 0;border-radius:99px;overflow:hidden;background:var(--panel-2)}
+.bar-seg{height:100%;transition:width .25s ease-out}
+.bar-seg.mat{background:var(--cat-material)}.bar-seg.mac{background:var(--cat-machine)}.bar-seg.ene{background:var(--cat-energy)}
+.bar-seg.lab{background:var(--cat-labor)}.bar-seg.ext{background:var(--cat-extras)}.bar-seg.ovh{background:var(--cat-overhead)}
+.breakdown-row,.logistics-row{padding:4px 0}
+.breakdown-dot,.gantt-swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.tiers-label{font-weight:700;margin-bottom:8px}
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier-box{padding:10px 6px;text-align:center;border:1px solid var(--line);border-radius:var(--r-s)}
+.tier-box.active{border-color:var(--lime);background:rgba(184,240,42,.1)}
+.results-actions{display:grid;gap:8px;border:0}
+.calc-warning{display:none;margin:12px 20px;padding:12px;border-radius:var(--r-s);border:1px solid var(--mustard);background:rgba(225,166,15,.16);color:#ffe2a0;font-size:.86rem}
+.calc-warning.visible{display:block}
 
-html {
-  scroll-behavior: smooth;
-}
+/* visor 3D: cama clara para que se vea cualquier color de filamento */
+.viewer-panel{display:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.viewer-panel.visible{display:grid}
+.viewer-canvas-wrap{position:relative;height:360px;overflow:hidden;border-radius:var(--r-m);background:#e9e5f4;color:#20163d;user-select:none}
+.viewer-canvas-wrap canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.viewer-overlay-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;pointer-events:none}
+.viewer-overlay-top>*{pointer-events:auto}
+.viewer-badge,.viewer-hint{background:#20163d;color:#fff}
+.viewer-controls{display:flex;gap:4px;flex-wrap:wrap}
+.viewer-ctrl-btn{background:#20163d;color:#fff}
+.viewer-ctrl-btn:hover,.viewer-ctrl-btn.active{background:var(--uv)}
+.viewer-hint{position:absolute;bottom:10px;left:10px;font-size:.72rem;padding:4px 10px;border-radius:99px}
+.viewer-specs{display:grid;gap:12px;align-content:start}
+.viewer-specs-title,.viewer-apply-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.viewer-metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v-metric{padding:10px 12px;border-radius:var(--r-s);background:rgba(9,4,24,.5)}
+.viewer-est-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 
-body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-canvas);
-  color: var(--text-main);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
+/* gantt y tabla */
+.tech-panel-section{margin-bottom:22px}
+.tech-card{overflow:hidden}
+.tech-card-header{padding:20px;border-bottom:1px solid var(--line)}
+.tech-card-title{display:flex;gap:14px;align-items:center}
+.tech-card-title h2{font-size:1.25rem}
+.tech-card-title p{color:var(--muted);font-size:.86rem}
+.tech-card-body{padding:20px}
+.gantt-controls,.gantt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.gantt-kpi{padding:12px 14px;border-radius:var(--r-s);background:rgba(9,4,24,.5)}
+.gantt-kpi.accent strong{color:var(--lime)}
+.gantt-wrapper,.scale-table-wrap{overflow-x:auto}
+.gantt-chart{min-width:680px}
+.gantt-timeline-header,.gantt-lane{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:10px}
+.gantt-axis,.gantt-track{position:relative;height:30px}
+.gantt-track{background:rgba(9,4,24,.5);border-radius:6px;margin:3px 0}
+.gantt-tick{position:absolute;transform:translateX(-50%);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.gantt-lane-label{font-size:.82rem;font-weight:600}
+.gantt-bar{position:absolute;top:3px;bottom:3px;border-radius:5px;overflow:hidden;white-space:nowrap;font-size:.7rem;font-weight:700;padding:3px 6px;background:var(--uv);color:#fff}
+.gantt-bar.setup{background:var(--mustard);color:#1f1500}
+.gantt-bar.post{background:var(--lime);color:var(--on-lime)}
+.gantt-bar.plate-even{background:#7a45d6}
+.gantt-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.8rem;color:var(--muted)}
+.plate-utilization-alert{display:none;margin-top:12px;padding:12px;border-radius:var(--r-s);border:1px solid var(--mustard);font-size:.86rem}
+.plate-utilization-alert.info,.plate-utilization-alert.warn{display:block}
+.scale-table{width:100%;min-width:720px;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.scale-table th,.scale-table td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.scale-table th{color:var(--muted);font-weight:600}
+.scale-table .text-col,.scale-table th:first-child{text-align:left}
+.scale-table tbody tr{cursor:pointer}
+.scale-table tbody tr:hover,.current-qty-row{background:rgba(91,33,230,.28)}
 
-input, select, textarea, button {
-  font-family: inherit;
-  font-size: 0.9rem;
-}
+/* guía */
+.edu-section{padding:30px 0 60px}
+.edu-heading{margin-bottom:18px;max-width:62ch}
+.edu-heading p,.edu-card p{color:var(--muted);font-size:.92rem}
+.edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.edu-card{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.edu-formula{margin-bottom:8px;color:var(--ink)}
 
-.container {
-  width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+/* modal y aviso */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:100;padding:16px;background:rgba(6,2,16,.75);align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-card{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-l)}
+.modal-header,.modal-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;flex-wrap:wrap}
+.modal-body{padding:0 20px}
+.whatsapp-preview-box{white-space:pre-wrap;padding:14px;border-radius:var(--r-s);background:rgba(9,4,24,.6);font-size:.85rem;max-height:40vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:20px;z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:var(--r-s);background:var(--ink);color:#20163d;font-weight:600;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.print-only{display:none}
 
-/* Top Institutional Ribbon */
-.top-ribbon {
-  background: var(--blue-900);
-  color: #cbd5e1;
-  font-size: 0.76rem;
-  border-bottom: 3px solid var(--red-600);
-  padding: 7px 0;
-}
-.top-ribbon .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ribbon-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffffff;
-  font-weight: 600;
-}
-.ribbon-badge span {
-  background: var(--red-600);
-  color: white;
-  padding: 2px 8px;
-  border-radius: 99px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Institutional Header */
-.header {
-  background: var(--white);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-.header-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  gap: 16px;
-}
-.brand-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-}
-.emblem-box {
-  width: 44px;
-  height: 44px;
-  background: var(--red-800);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 800;
-  font-size: 0.95rem;
-  box-shadow: var(--shadow-red);
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.emblem-box::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: var(--blue-800);
-}
-.brand-text h1 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--blue-900);
-  line-height: 1.2;
-}
-.brand-text h1 span {
-  color: var(--red-600);
-}
-.brand-text p {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.header-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.15s ease;
-  cursor: pointer;
-  border: 1px solid var(--border-color);
-  background: var(--white);
-  color: var(--blue-800);
-}
-.header-btn:hover {
-  background: var(--blue-50);
-  border-color: var(--blue-600);
-}
-.header-btn.btn-print {
-  background: var(--red-600);
-  color: white;
-  border-color: var(--red-600);
-  box-shadow: var(--shadow-red);
-}
-.header-btn.btn-print:hover {
-  background: var(--red-700);
-}
-
-/* Subheader & Controls Bar */
-.controls-banner {
-  background: var(--white);
-  border-bottom: 1px solid var(--border-color);
-  padding: 16px 0 20px;
-}
-.controls-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.toolbar-left {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.mode-pills, .profile-pills {
-  display: inline-flex;
-  background: var(--bg-alt);
-  padding: 4px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  flex-wrap: wrap;
-}
-.mode-pill, .profile-pill {
-  border: none;
-  background: transparent;
-  padding: 6px 14px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.mode-pill.active {
-  background: var(--white);
-  color: var(--blue-900);
-  box-shadow: var(--shadow-sm);
-}
-.profile-pill {
-  font-size: 0.78rem;
-  padding: 6px 12px;
-}
-.profile-pill.active {
-  background: var(--blue-800);
-  color: var(--white);
-  box-shadow: var(--shadow-sm);
-}
-.profile-pill.active[data-profile="commercial"] {
-  background: var(--red-600);
-}
-.profile-pill.active[data-profile="student"] {
-  background: var(--blue-600);
-}
-.profile-pill.active[data-profile="internal"] {
-  background: var(--blue-900);
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-  display: inline-block;
-  animation: pulseDot 2s infinite;
-}
-@keyframes pulseDot {
-  0% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.2); }
-  100% { opacity: 1; transform: scale(1); }
-}
-.btn-reset {
-  background: transparent;
-  border: 1px dashed var(--border-color);
-  color: var(--text-muted);
-  padding: 5px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.btn-reset:hover {
-  background: var(--red-50);
-  color: var(--red-600);
-  border-color: var(--red-600);
-}
-
-/* Unified Import & 3D Viewer Hub */
-.import-hub {
-  margin-top: 16px;
-  background: linear-gradient(135deg, var(--white) 0%, var(--blue-50) 100%);
-  border: 1.5px dashed var(--blue-600);
-  border-radius: var(--radius-lg);
-  padding: 16px 22px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, background 0.2s;
-}
-.import-hub.dragover {
-  border-color: var(--red-600);
-  background: linear-gradient(135deg, var(--white) 0%, var(--red-50) 100%);
-}
-.import-hub-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.gcode-info {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  min-width: 260px;
-}
-.gcode-icon {
-  width: 44px;
-  height: 44px;
-  background: var(--blue-100);
-  color: var(--blue-800);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.gcode-text strong {
-  display: block;
-  font-size: 0.94rem;
-  color: var(--blue-900);
-  font-weight: 700;
-}
-.gcode-text p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-.gcode-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.gcode-btn {
-  position: relative;
-  background: var(--blue-800);
-  color: white;
-  padding: 9px 16px;
-  border-radius: var(--radius-md);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  transition: background 0.15s;
-}
-.gcode-btn:hover {
-  background: var(--blue-900);
-}
-.gcode-btn input[type="file"] {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.btn-demo-3d {
-  background: var(--white);
-  color: var(--red-600);
-  border: 1.5px solid var(--red-600);
-  padding: 8px 14px;
-  border-radius: var(--radius-md);
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.15s;
-}
-.btn-demo-3d:hover {
-  background: var(--red-600);
-  color: var(--white);
-}
-
-/* 3D Viewer Panel */
-.viewer-panel {
-  display: none;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-color);
-  grid-template-columns: 1.35fr 1fr;
-  gap: 20px;
-  align-items: stretch;
-}
-.viewer-panel.visible {
-  display: grid;
-}
-.viewer-canvas-wrap {
-  position: relative;
-  background: linear-gradient(180deg, #f6f4f1 0%, #d8d3e2 100%);
-  border: 1.5px solid var(--border-hover);
-  border-radius: var(--radius-md);
-  min-height: 300px;
-  height: 330px;
-  overflow: hidden;
-  user-select: none;
-}
-#viewerCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-}
-#viewerCanvas:active {
-  cursor: grabbing;
-}
-.viewer-overlay-top {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  pointer-events: none;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.viewer-badge {
-  background: rgba(15, 23, 42, 0.82);
-  color: white;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 99px;
-  backdrop-filter: blur(4px);
-}
-.viewer-controls {
-  display: flex;
-  gap: 6px;
-  pointer-events: auto;
-}
-.viewer-ctrl-btn {
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--blue-900);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 4px 9px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.viewer-ctrl-btn:hover, .viewer-ctrl-btn.active {
-  background: var(--red-600);
-  color: white;
-  border-color: var(--red-600);
-}
-.viewer-hint {
-  position: absolute;
-  bottom: 8px;
-  left: 10px;
-  font-size: 0.7rem;
-  color: var(--blue-900);
-  background: rgba(255,255,255,0.8);
-  padding: 2px 8px;
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-.viewer-specs {
-  background: var(--white);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-.viewer-specs-title {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--blue-900);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 8px;
-}
-.viewer-metrics-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.v-metric {
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-.v-metric span {
-  display: block;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.v-metric strong {
-  display: block;
-  font-size: 0.86rem;
-  color: var(--blue-900);
-  font-family: 'JetBrains Mono', monospace;
-  margin-top: 2px;
-}
-.viewer-est-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-}
-.viewer-est-controls .field label {
-  font-size: 0.7rem;
-}
-.viewer-est-controls .field input,
-.viewer-est-controls .field select {
-  padding: 6px 8px;
-  font-size: 0.8rem;
-}
-.viewer-apply-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: var(--blue-50);
-  border: 1px solid var(--blue-100);
-  border-radius: 8px;
-  padding: 10px 12px;
-}
-.viewer-apply-est {
-  font-size: 0.78rem;
-  color: var(--blue-900);
-}
-.viewer-apply-est strong {
-  display: block;
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--red-600);
-  font-size: 0.88rem;
-}
-.btn-apply-viewer {
-  background: var(--red-600);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.btn-apply-viewer:hover {
-  background: var(--red-700);
-}
-
-/* Main Calculator Layout */
-.main-grid {
-  display: grid;
-  grid-template-columns: 1fr 430px;
-  gap: 24px;
-  margin-top: 24px;
-  margin-bottom: 36px;
-  align-items: start;
-}
-
-/* Step Cards & Accordion */
-.step-card {
-  background: var(--white);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.step-card:hover {
-  border-color: var(--border-hover);
-}
-.step-header {
-  padding: 15px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  user-select: none;
-  background: var(--white);
-}
-.step-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.step-num {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--blue-50);
-  color: var(--blue-800);
-  border: 2px solid var(--blue-600);
-  font-weight: 800;
-  font-size: 0.84rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.step-title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--blue-900);
-}
-.step-subtitle {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-top: 1px;
-}
-.step-chevron {
-  color: var(--text-muted);
-  transition: transform 0.2s;
-}
-details[open] > summary .step-chevron {
-  transform: rotate(180deg);
-}
-summary {
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-.step-body {
-  padding: 16px 20px 20px;
-  border-top: 1px solid var(--border-color);
-  background: var(--white);
-}
-
-/* Form Inputs & Highlighted Key Inputs */
-.field-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.field-row.cols-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.field-row.cols-2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.field label {
-  font-size: 0.79rem;
-  font-weight: 600;
-  color: var(--blue-900);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.key-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--red-600);
-  display: inline-block;
-  flex-shrink: 0;
-}
-.field-help {
-  font-size: 0.71rem;
-  color: var(--text-muted);
-}
-.input-group {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.input-affix {
-  position: absolute;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  pointer-events: none;
-  font-weight: 700;
-}
-.input-affix.prefix {
-  left: 11px;
-}
-.input-affix.suffix {
-  right: 11px;
-}
-.field input, .field select, .field textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  background: var(--white);
-  color: var(--text-main);
-  font-size: 0.88rem;
-  transition: all 0.15s ease;
-}
-.field input.has-prefix {
-  padding-left: 26px;
-}
-.field input.has-suffix {
-  padding-right: 38px;
-}
-.field input:focus, .field select:focus, .field textarea:focus {
-  outline: none;
-  border-color: var(--red-600);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
-}
-
-/* Highlighted Important Inputs (.input-key) */
-.field.input-key {
-  background: linear-gradient(180deg, #ffffff 0%, #f6f4f1 100%);
-  border: 1.5px solid #cbd5e1;
-  border-left: 3.5px solid var(--blue-700);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
-  box-shadow: var(--shadow-sm);
-}
-.field.input-key.accent-red {
-  border-left-color: var(--red-600);
-  background: linear-gradient(180deg, #ffffff 0%, #f7f4fd 100%);
-}
-.field.input-key label {
-  font-weight: 800;
-  color: var(--blue-900);
-  font-size: 0.8rem;
-}
-.field.input-key input, .field.input-key select {
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  font-size: 0.98rem;
-  border-color: #94a3b8;
-  background: var(--white);
-}
-
-/* Dynamic Tables (Filaments, Labor, Extras) */
-.dynamic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.dynamic-row {
-  background: var(--bg-canvas);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 13px 15px;
-  display: grid;
-  gap: 12px;
-  position: relative;
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.dynamic-row[data-row="material"] {
-  border-left-width: 5px;
-  box-shadow: var(--shadow-sm);
-}
-.dynamic-row-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 700;
-  font-size: 0.82rem;
-  color: var(--blue-900);
-  gap: 8px;
-}
-.mat-title-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.mat-color-swatch {
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid rgba(15, 23, 42, 0.2);
-  border-radius: 6px;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  overflow: hidden;
-}
-.mat-color-swatch::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-.mat-color-swatch::-webkit-color-swatch {
-  border: none;
-  border-radius: 4px;
-}
-.mat-color-tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: rgba(255,255,255,0.85);
-  border: 1px solid rgba(15,23,42,0.12);
-  color: var(--blue-900);
-}
-
-.btn-remove-row {
-  background: rgba(255,255,255,0.8);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 5px;
-  transition: all 0.15s;
-}
-.btn-remove-row:hover {
-  background: var(--red-100);
-  color: var(--red-600);
-  border-color: var(--red-500);
-}
-.btn-add-row {
-  background: var(--white);
-  border: 1.5px dashed var(--blue-600);
-  color: var(--blue-800);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.15s;
-}
-.btn-add-row:hover {
-  background: var(--blue-50);
-  border-color: var(--blue-800);
-}
-
-.equation-box {
-  background: var(--blue-50);
-  border-left: 3.5px solid var(--blue-700);
-  padding: 10px 14px;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 0.8rem;
-  color: var(--blue-900);
-  margin-top: 8px;
-  font-weight: 500;
-}
-
-/* Mode visibility */
-.pro-only {
-  display: none;
-}
-body.is-pro .pro-only {
-  display: block;
-}
-body.is-pro .pro-only-flex {
-  display: flex;
-}
-.pro-only-flex {
-  display: none;
-}
-body.is-pro .pro-only-grid {
-  display: grid;
-}
-.pro-only-grid {
-  display: none;
-}
-
-/* Right Column: Sticky Results Card */
-.sticky-panel {
-  position: sticky;
-  top: 84px;
-}
-.results-card {
-  background: var(--white);
-  border: 2px solid var(--blue-800);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-}
-
-/* Top Price Highlight */
-.price-hero {
-  background: var(--blue-900);
-  color: white;
-  padding: 22px 20px;
-  position: relative;
-  border-bottom: 5px solid var(--red-600);
-}
-.price-hero-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.price-hero-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #cbd5e1;
-  font-weight: 700;
-}
-.profile-active-chip {
-  background: rgba(220, 38, 38, 0.9);
-  color: white;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 2px 9px;
-  border-radius: 99px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.price-hero-val {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin: 8px 0 6px;
-  font-family: 'JetBrains Mono', monospace;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.25);
-}
-.price-hero-sub {
-  font-size: 0.88rem;
-  color: #d8d3e2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 600;
-}
-.margin-badge {
-  background: rgba(16, 185, 129, 0.22);
-  border: 1px solid #34d399;
-  color: #6ee7b7;
-  font-size: 0.74rem;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 99px;
-}
-
-/* Highlighted 4-KPI Grid */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 14px 16px;
-  background: var(--bg-alt);
-  border-bottom: 1px solid var(--border-color);
-}
-.kpi-cell {
-  background: var(--white);
-  padding: 11px 13px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-}
-.kpi-cell.output-key-cost {
-  border-left: 4px solid var(--blue-800);
-}
-.kpi-cell.output-key-profit {
-  border-left: 4px solid #2A1466;
-  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
-}
-.kpi-title {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.kpi-number {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--blue-900);
-  margin-top: 3px;
-  font-family: 'JetBrains Mono', monospace;
-}
-.kpi-number.green {
-  color: #2A1466;
-}
-.kpi-number.negative {
-  color: var(--red-600);
-}
-
-/* Breakdown Bar */
-.breakdown-section {
-  padding: 15px 20px;
-  border-bottom: 1px solid var(--border-color);
-}
-.breakdown-header {
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--blue-900);
-  margin-bottom: 8px;
-  display: flex;
-  justify-content: space-between;
-}
-.breakdown-bar {
-  height: 11px;
-  border-radius: 99px;
-  background: var(--bg-alt);
-  display: flex;
-  overflow: hidden;
-  margin-bottom: 12px;
-  border: 1px solid var(--border-color);
-}
-.bar-seg {
-  height: 100%;
-  transition: width 0.3s ease;
-}
-.bar-seg.mat { background: var(--cat-material); }
-.bar-seg.mac { background: var(--cat-machine); }
-.bar-seg.ene { background: var(--cat-energy); }
-.bar-seg.lab { background: var(--cat-labor); }
-.bar-seg.ext { background: var(--cat-extras); }
-.bar-seg.ovh { background: var(--cat-overhead); }
-
-.breakdown-items {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.breakdown-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.77rem;
-  padding: 2px 0;
-}
-.breakdown-row.sub-highlight {
-  border-top: 1px dashed var(--border-color);
-  margin-top: 4px;
-  padding-top: 6px;
-  color: var(--text-muted);
-}
-.breakdown-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 6px;
-}
-
-/* 3 Pricing Tiers */
-.tiers-section {
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border-color);
-  background: var(--bg-canvas);
-}
-.tiers-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-.tiers-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-}
-.tier-box {
-  background: var(--white);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 9px 6px;
-  text-align: center;
-  transition: all 0.15s;
-}
-.tier-box.active {
-  border: 2px solid var(--red-600);
-  background: linear-gradient(180deg, #ffffff 0%, var(--red-50) 100%);
-  box-shadow: var(--shadow-sm);
-}
-.tier-name {
-  font-size: 0.64rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.tier-box.active .tier-name {
-  color: var(--red-700);
-}
-.tier-val {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--blue-900);
-  margin-top: 3px;
-  font-family: 'JetBrains Mono', monospace;
-}
-.tier-box.active .tier-val {
-  color: var(--red-700);
-}
-
-/* Logistics Summary */
-.logistics-section {
-  padding: 14px 20px;
-  font-size: 0.78rem;
-}
-.logistics-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 0;
-  color: var(--text-muted);
-}
-.logistics-row strong {
-  color: var(--blue-900);
-  font-weight: 700;
-}
-
-/* Warning box */
-.calc-warning {
-  display: none;
-  background: #fffbeb;
-  border: 1px solid #f59e0b;
-  color: #92400e;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  font-size: 0.75rem;
-  margin: 0 20px 12px;
-  line-height: 1.45;
-}
-.calc-warning.visible {
-  display: block;
-}
-
-/* Result Action Buttons */
-.results-actions {
-  padding: 14px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.btn-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 11px 16px;
-  border-radius: var(--radius-md);
-  font-size: 0.86rem;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-action.btn-whatsapp {
-  background: #25d366;
-  color: white;
-  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
-}
-.btn-action.btn-whatsapp:hover {
-  background: #20ba5a;
-}
-.btn-action.btn-official-pdf {
-  background: var(--red-600);
-  color: white;
-  box-shadow: var(--shadow-red);
-}
-.btn-action.btn-official-pdf:hover {
-  background: var(--red-700);
-}
-.btn-action.btn-secondary {
-  background: var(--bg-alt);
-  color: var(--blue-900);
-  border: 1px solid var(--border-color);
-}
-.btn-action.btn-secondary:hover {
-  background: var(--border-color);
-}
-
-/* Full-width Technical Panels (Gantt & Comparative Scale Table) */
-.tech-panel-section {
-  margin-bottom: 32px;
-}
-.tech-card {
-  background: var(--white);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-.tech-card-header {
-  padding: 18px 24px;
-  background: linear-gradient(90deg, var(--white) 0%, var(--blue-50) 100%);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.tech-card-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.tech-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  background: var(--blue-800);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.tech-icon.red {
-  background: var(--red-600);
-}
-.tech-card-title h2 {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--blue-900);
-}
-.tech-card-title p {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-.tech-card-body {
-  padding: 20px 24px;
-}
-
-/* Gantt Planner Controls & Chart */
-.gantt-controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.gantt-kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.gantt-kpi {
-  background: var(--bg-canvas);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-}
-.gantt-kpi span {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-.gantt-kpi strong {
-  display: block;
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--blue-900);
-  font-family: 'JetBrains Mono', monospace;
-  margin-top: 2px;
-}
-.gantt-kpi.accent strong {
-  color: var(--red-600);
-}
-
-.gantt-wrapper {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: var(--white);
-  overflow-x: auto;
-}
-.gantt-chart {
-  min-width: 680px;
-  padding: 12px 16px 16px;
-}
-.gantt-timeline-header {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-.gantt-axis {
-  position: relative;
-  height: 20px;
-}
-.gantt-tick {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-  border-left: 1px dashed #cbd5e1;
-  padding-left: 4px;
-  height: 100%;
-  white-space: nowrap;
-}
-.gantt-tick:first-child {
-  transform: none;
-}
-.gantt-lane {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  align-items: center;
-  min-height: 40px;
-  border-bottom: 1px solid var(--bg-alt);
-}
-.gantt-lane:last-child {
-  border-bottom: none;
-}
-.gantt-lane-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--blue-900);
-  padding-right: 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.gantt-track {
-  position: relative;
-  height: 28px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--bg-canvas) 0px,
-    var(--bg-canvas) 39px,
-    #f1f5f9 40px
-  );
-  border-radius: 6px;
-}
-.gantt-bar {
-  position: absolute;
-  top: 3px;
-  height: 22px;
-  border-radius: 5px;
-  color: white;
-  font-size: 0.68rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
-  transition: transform 0.15s;
-}
-.gantt-bar:hover {
-  transform: translateY(-1px);
-  z-index: 5;
-}
-.gantt-bar.setup {
-  background: var(--blue-900);
-}
-.gantt-bar.plate-even {
-  background: linear-gradient(90deg, var(--red-600), var(--red-700));
-}
-.gantt-bar.plate-odd {
-  background: linear-gradient(90deg, var(--blue-700), var(--blue-800));
-}
-.gantt-bar.post {
-  background: #2A1466;
-}
-.gantt-legend {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
-.gantt-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.gantt-swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-}
-.plate-utilization-alert {
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  display: none;
-}
-.plate-utilization-alert.info {
-  display: block;
-  background: var(--blue-50);
-  border-left: 3.5px solid var(--blue-600);
-  color: var(--blue-900);
-}
-.plate-utilization-alert.warn {
-  display: block;
-  background: #fffbeb;
-  border-left: 3.5px solid #f59e0b;
-  color: #92400e;
-}
-
-/* Comparative Scale Table */
-.scale-table-wrap {
-  overflow-x: auto;
-}
-.scale-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.84rem;
-}
-.scale-table th {
-  text-align: left;
-  padding: 11px 14px;
-  background: var(--blue-900);
-  color: white;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 700;
-}
-.scale-table th:first-child { border-radius: 8px 0 0 0; }
-.scale-table th:last-child { border-radius: 0 8px 0 0; }
-.scale-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-color);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.83rem;
-}
-.scale-table td.text-col {
-  font-family: inherit;
-  font-weight: 700;
-  color: var(--blue-900);
-}
-.scale-table tr {
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.scale-table tbody tr:hover {
-  background: var(--blue-50);
-}
-.scale-table tbody tr.current-qty-row {
-  background: var(--red-50);
-  font-weight: 700;
-}
-.scale-table tbody tr.current-qty-row td:first-child {
-  border-left: 4px solid var(--red-600);
-}
-.savings-pill {
-  background: #dcfce7;
-  color: #166534;
-  padding: 2px 8px;
-  border-radius: 99px;
-  font-size: 0.74rem;
-  font-weight: 800;
-}
-.btn-apply-qty {
-  background: var(--white);
-  border: 1px solid var(--blue-600);
-  color: var(--blue-800);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-}
-.scale-table tr.current-qty-row .btn-apply-qty {
-  background: var(--red-600);
-  color: white;
-  border-color: var(--red-600);
-}
-
-/* Educational Section with Live Formulas */
-.edu-section {
-  background: var(--white);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  padding: 48px 0;
-}
-.edu-heading {
-  max-width: 760px;
-  margin-bottom: 28px;
-}
-.edu-heading span {
-  color: var(--red-600);
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.edu-heading h2 {
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: var(--blue-900);
-  letter-spacing: -0.02em;
-  margin-top: 4px;
-}
-.edu-heading p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-top: 6px;
-}
-.edu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-.edu-card {
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.edu-card-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--red-100);
-  color: var(--red-600);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  font-size: 1.1rem;
-}
-.edu-card h3 {
-  font-size: 0.98rem;
-  color: var(--blue-900);
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.edu-card p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-.edu-formula {
-  margin-top: 10px;
-  background: var(--white);
-  border: 1px solid var(--border-color);
-  border-left: 3.5px solid var(--red-600);
-  padding: 8px 12px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  color: var(--blue-900);
-}
-.edu-live-calc {
-  margin-top: 8px;
-  background: var(--blue-50);
-  border-left: 3.5px solid var(--blue-700);
-  padding: 7px 11px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  color: var(--blue-800);
-}
-
-/* Modal for WhatsApp Preview */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(4px);
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.open {
-  display: flex;
-}
-.modal-card {
-  background: var(--white);
-  border-radius: var(--radius-xl);
-  max-width: 560px;
-  width: 100%;
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-  animation: modalIn 0.2s ease-out;
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.modal-header {
-  padding: 16px 20px;
-  background: var(--blue-900);
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 3px solid var(--red-600);
-}
-.modal-header h3 {
-  font-size: 1rem;
-  font-weight: 700;
-}
-.btn-close-modal {
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  cursor: pointer;
-  font-size: 1.35rem;
-}
-.btn-close-modal:hover { color: white; }
-.modal-body {
-  padding: 20px;
-}
-.whatsapp-preview-box {
-  background: #e5ddd5;
-  padding: 16px;
-  border-radius: var(--radius-md);
-  font-family: monospace;
-  font-size: 0.82rem;
-  white-space: pre-wrap;
-  max-height: 290px;
-  overflow-y: auto;
-  border: 1px solid #c2b8ae;
-  color: #111b21;
-}
-.modal-footer {
-  padding: 14px 20px;
-  background: var(--bg-alt);
-  border-top: 1px solid var(--border-color);
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-/* Toast Notification */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: var(--blue-900);
-  color: white;
-  padding: 12px 20px;
-  border-radius: var(--radius-md);
-  font-size: 0.84rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-lg);
-  border-left: 4px solid var(--red-600);
-  z-index: 200;
-  opacity: 0;
-  transform: translateY(16px);
-  pointer-events: none;
-  transition: all 0.25s ease;
-}
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Dedicated Formal PDF Print Sheet */
-.print-only {
-  display: none;
-}
+@media(max-width:1100px){.header-actions{display:none}}
+@media(max-width:920px){
+  .simple-layout,.main-grid,.viewer-panel{grid-template-columns:minmax(0,1fr)}
+  .simple-result,.sticky-panel{position:static;max-height:none}
+  .gantt-controls,.gantt-kpis{grid-template-columns:1fr 1fr}
+  .header-actions{display:none}
+  body.is-quick.simple-ready .simple-bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:var(--r-m);background:#20134d;border:1px solid var(--line-2);box-shadow:var(--shadow)}
+  .simple-bar strong{font:800 1.5rem var(--display);color:var(--lime);font-variant-numeric:tabular-nums}
+}
+@media(max-width:600px){
+  .simple-wrap{padding:28px 12px 110px}
+  .container{padding:0 12px}
+  .simple-form,.simple-result{padding:18px;border-radius:20px}
+  .simple-pair,.cols-2,.cols-3,.edu-grid,.viewer-est-controls{grid-template-columns:minmax(0,1fr)}
+  .emblem-box{width:38px;height:38px}
+  .brand-text h1{font-size:1.2rem}
+  .mode-pill{min-width:64px;padding:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.header,.simple-result,.simple-form,.price-hero{background:var(--panel);-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:var(--line-2)}}
 
 @media print {
   @page {
@@ -1786,7 +357,7 @@ body.is-pro .pro-only-grid {
     gap: 14px;
     background: #f6f4f1;
     border: 1px solid #cbd5e1;
-    border-left: 4px solid #392078;
+    
     border-radius: 6px;
     padding: 10px 14px;
     margin-bottom: 16px;
@@ -1870,91 +441,17 @@ body.is-pro .pro-only-grid {
     font-size: 8pt;
     color: #334155;
   }
+  :root{color-scheme:light;--lime:#B8F02A;--ink:#1d1235;--muted:#4b4460;--blue-800:#392078;--line:#cbd5e1;--panel-2:#f1eefa}
+  body::before{display:none}
+  #simpleFlow,.simple-bar{display:none!important}
+  .print-only{display:block}
+  .print-sheet .emblem-box{background:#2A1466;color:#B8F02A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-
-@media (max-width: 1060px) {
-  .main-grid, .viewer-panel.visible {
-    grid-template-columns: 1fr;
-  }
-  .sticky-panel {
-    position: static;
-  }
-}
-
-@media (max-width: 640px) {
-  .field-row.cols-3, .field-row.cols-2, .viewer-est-controls {
-    grid-template-columns: 1fr;
-  }
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .header-actions {
-    width: 100%;
-    justify-content: flex-start;
-  }
-}
-
-
-
-:root {
-  --lime:#B8F02A;--mustard:#E1A60F;--ultraviolet:#2A1466;--violet:#5B21E6
-}
-body {
-  background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(42,20,102,.055) 23px 25px);background-attachment:scroll}
-}
-:focus-visible {
-  outline:3px solid #5B21E6!important;outline-offset:3px}
-}
-.header, .mode-pills, .simple-result {
-  position:relative;isolation:isolate}.header{background:transparent;border:0;box-shadow:none}.mode-pills{border-radius:12px;background:transparent}.mode-pill.active{background:#2A1466;color:#fff}.btn-action,.btn-print,.btn-apply-viewer{background:#B8F02A!important;color:#211a2d!important;border-color:#8eae18!important;box-shadow:none!important}.price-hero{background:#2A1466;border-bottom-color:#B8F02A}.simple-only{display:none}body.is-quick .simple-only{display:block}body.is-quick .top-ribbon,body.is-quick .controls-banner,body.is-quick #calcForm,body.is-quick .calculator-results-col,body.is-quick .tech-panel-section,body.is-quick #educacion,body.is-quick .footer{display:none!important}.simple-wrap{max-width:760px;margin:26px auto 72px;padding:0 18px}.simple-title{color:#2A1466;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.03em}.simple-intro{color:#554d61;margin-bottom:26px}.simple-step{background:#fff;border:1px solid #d8d3e2;border-left:5px solid #5B21E6;border-radius:12px;padding:20px;margin:16px 0}.simple-step h2{font-size:1.05rem;margin-bottom:12px;color:#2A1466}.simple-choice-row{display:flex;gap:10px;flex-wrap:wrap}.simple-choice{min-height:48px;padding:12px 16px;border:1px solid #aaa1bc;border-radius:8px;background:#fff;color:#211a2d;font-weight:700;cursor:pointer}.simple-choice[aria-pressed=true]{border:2px solid #5B21E6;background:#f7f4fd}.simple-field{display:grid;gap:6px;margin:12px 0;max-width:320px;font-weight:650}.simple-field input{min-height:48px;border:1px solid #8c8396;border-radius:7px;padding:10px 12px;background:white;color:#211a2d}.simple-instructions{margin:8px 0 16px 20px;color:#554d61}.simple-drop{border:2px dashed #6440b4;padding:22px;border-radius:9px;text-align:center}.simple-result{display:none;background:transparent;padding:22px;border:1px solid #d8d3e2;border-radius:14px;margin:18px 0}body.simple-ready .simple-result{display:block}.simple-price{display:inline-block;background:#2A1466;color:#B8F02A;padding:10px 14px;border-radius:8px;font-size:clamp(2rem,9vw,3.1rem);font-weight:800;line-height:1.1;margin:8px 0}.simple-note{margin:12px 0;color:#554d61}.simple-warning{color:#654900;background:#fff3c9;padding:10px 12px;border-left:4px solid #E1A60F;margin:10px 0}.simple-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.simple-next{padding:12px 16px;border:0;border-radius:8px;background:#B8F02A;color:#211a2d;font-weight:800;min-height:48px;cursor:pointer}.simple-pro-link{display:inline-block;margin-top:14px;color:#392078;font-weight:700}body.is-quick .brand-text p{display:none}body.is-quick .header-actions{display:none}body.is-pro .controls-banner .mode-pills{display:none}@media(max-width:640px){.header-inner{flex-direction:row;align-items:center}.header-actions{width:auto}.header-actions a,.header-actions .btn-print{display:none}.header-inner{padding:10px 0}.simple-wrap{margin-top:20px}.simple-step{padding:16px}.simple-choice-row{display:grid}.simple-choice{width:100%;text-align:left}.simple-actions>*{width:100%}}@media(prefers-reduced-transparency:reduce){.header::before,.mode-pills::before,.simple-result::before{backdrop-filter:none!important;background:#fff}}@media(prefers-contrast:more){.simple-step,.simple-result{border:2px solid #2A1466}.simple-field input{border:2px solid #211a2d}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-.glass-surface{position:relative;isolation:isolate;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px rgba(255,255,255,.92),0 8px 24px rgba(42,20,102,.08);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25)}
-.glass-surface::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid rgba(255,255,255,.55);mask-image:linear-gradient(135deg,#000,transparent 48%,#000)}
-@media(prefers-reduced-transparency:reduce){.glass-surface{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}}
-@media(prefers-contrast:more){.glass-surface{background:#fff!important;border:2px solid #211a2d;backdrop-filter:none!important}}
-
-  /* JZ3D: ultravioleta de base, lima para la acción y el precio, mostaza de acento */
-body{background-color:var(--ultraviolet);background-image:repeating-linear-gradient(115deg,transparent 0 180px,var(--mustard) 180px 204px,transparent 204px 214px,var(--lime) 214px 224px,transparent 224px 420px);background-attachment:fixed}
-.simple-title,.simple-intro{color:#fff}
-.simple-step{border-left:0!important}
-.simple-result{background:var(--lime)!important;color:#211a2d;border:0!important}
-.simple-result *:not(button):not(a):not(.simple-warning){color:#211a2d!important}
-.simple-result.glass-surface{background:rgba(184,240,42,.86)!important}
-.emblem-box{background:var(--ultraviolet);color:var(--lime)}
-.step-num{background:var(--mustard)!important;color:#211a2d!important}
-.tech-panel-section,.edu-section{background-color:#f6f4f1}
-@media print{body{background:#fff!important}}
-.simple-result #simplePrice{color:var(--lime)!important}
-.header,.header.glass-surface{position:sticky;top:0;z-index:50}
-.header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25)}
-.header.glass-surface{background:rgba(255,255,255,.74)}
-.header .mode-pills-header{flex-wrap:nowrap;flex:none}
-.header .mode-pill:not(.active){color:#2A1466}
-.field.input-key,.field.input-key.accent-red,.kpi-cell.output-key-profit{border-left-width:1.5px}
-@media(max-width:700px){.header-inner{flex-wrap:wrap}}
-.header .header-inner{padding-inline:20px}
-.header .mode-pill{min-height:44px;min-width:64px;justify-content:center}
-#simpleFlow a{display:inline-flex;align-items:center;min-height:44px}
-.simple-result .simple-next{background:#2A1466!important;color:#fff!important;border-color:#2A1466!important}
-@media(max-width:700px){.brand-text p{display:none}}
-@media print{#simpleFlow{display:none!important}}
-body.is-pro #simpleFlow{display:none!important}
-</style>
+  </style>
 </head>
 <body class="is-quick">
 <svg id="glassFilters" aria-hidden="true" width="0" height="0" style="position:absolute"><defs></defs></svg>
 
-  <!-- Top Institutional Bar -->
-  <div class="top-ribbon no-print">
-    <div class="container">
-      <div class="ribbon-badge">
-        <span>JZ3D</span> Joaquín Zarza · Impresión 3D</div>
-      <div>
-        Estándar FDM · Ingeniería Económica & Planificación
-      </div>
-    </div>
-  </div>
 
   <!-- Main Header -->
   <header class="header no-print">
@@ -1981,68 +478,76 @@ body.is-pro #simpleFlow{display:none!important}
   </header>
 
 <main id="simpleFlow" class="simple-only simple-wrap">
-  <h1 class="simple-title">Calculá cuánto cobrar</h1>
-  <p class="simple-intro">Cargá los datos de tu impresión y obtené un precio orientativo.</p>
-  <section class="simple-step">
-  <h2>1. ¿De dónde sale tu pieza?</h2>
-  <div class="simple-choice-row">
-  <button class="simple-choice" aria-pressed="true" onclick="chooseSimpleSource('studio',this)">Bambu Studio (computadora)</button>
-  <button class="simple-choice" aria-pressed="false" onclick="chooseSimpleSource('handy',this)">Bambu Handy (celular)</button>
-  </div>
-  <div id="simpleStudio">
-  <ol class="simple-instructions">
-  <li>Acomodá la pieza y prepará la placa en Bambu Studio.</li>
-  <li>Presioná <strong>Laminar placa</strong>.</li>
-  <li>Exportá la placa preparada: el archivo termina en <strong>.gcode.3mf</strong>.</li>
-  </ol>
-  <div class="simple-drop" id="simpleDrop">Soltá el archivo acá o <label>
-  <u>elegilo desde tu dispositivo</u>
-  <input type="file" accept=".3mf,.gcode,.gco,.stl" hidden onchange="handleFileImport(this.files[0])">
-  </label>
-  </div>
-  </div>
-  <div id="simpleHandy" hidden>
-  <p>Handy no exporta un archivo para cargar acá. Abrí los detalles de la impresión en la app y copiá el tiempo y los gramos que muestra.</p>
-  <label class="simple-field">Tiempo de impresión (horas)<input type="number" id="handyHours" min="0" step="0.1" placeholder="Ej.: 2.5">
-  </label>
-  <label class="simple-field">Filamento (gramos)<input type="number" id="handyGrams" min="0" step="0.1" placeholder="Ej.: 48">
-  </label>
-  <button class="simple-next" onclick="applyHandyData()">Usar estos datos</button>
-  </div>
-  <p id="simpleImportStatus" class="simple-note" aria-live="polite">Todavía no hay datos. Empezá eligiendo un archivo o cargando los valores de Handy.</p>
-  </section>
-  <section class="simple-step">
-  <h2>2. ¿Cuántas copias necesitás?</h2>
-  <label class="simple-field">Cantidad<input type="number" id="simpleQuantity" min="1" step="1" value="1" oninput="syncSimpleQuantity()">
-  </label>
-  <label class="simple-field">¿Cuántas piezas salen en esa impresión?<input type="number" id="simplePieces" min="1" step="1" value="1" oninput="syncSimplePieces()">
-  </label>
-  </section>
-  <section class="simple-step">
-  <h2>3. ¿Para quién es?</h2>
-  <div class="simple-choice-row" role="group" aria-label="Tipo de precio">
-  <button class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('internal',this)">A costo</button>
-  <button class="simple-choice" aria-pressed="true" onclick="chooseSimpleRate('student',this)">Amiga/o o estudiante</button>
-  <button class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('commercial',this)">Para vender</button>
-  </div>
-  </section>
-  <section class="simple-result" aria-live="polite">
-  <h2>Precio orientativo del pedido</h2>
-  <div id="simplePrice" class="simple-price">—</div>
-  <p id="simpleUnit" class="simple-note">
-  </p>
-  <p id="simpleDelivery" class="simple-note">
-  </p>
-  <p class="simple-note">Incluye material, uso de impresora y electricidad. Sin pintura ni terminación adicional.</p>
-  <div id="simpleEstimate" class="simple-warning" hidden>Estimación: este archivo no trae los datos de impresión detallados. El tiempo y el material son aproximados.</div>
-  <div id="simpleDefaults" class="simple-note">
-  </div>
-  <div class="simple-actions">
-  <button class="simple-next" onclick="openWhatsAppModal()">Compartir por WhatsApp</button>
-  <button class="simple-choice" onclick="window.print()">Imprimir / guardar PDF</button>
-  </div>
-  <a href="#" class="simple-pro-link" onclick="setAppMode('pro');return false">Ajustar los valores en Pro</a>
-  </section>
+    <h1 class="simple-title">¿Cuánto cobro esta impresión?</h1>
+    <p class="simple-intro">Cargá el archivo o los datos de tu celular y el precio aparece al lado.</p>
+    <div class="simple-layout">
+      <div class="simple-form">
+        <section class="simple-step">
+          <h2>¿De dónde sale tu pieza?</h2>
+          <div class="simple-choice-row" role="group" aria-label="Origen de los datos">
+            <button type="button" class="simple-choice" aria-pressed="true" onclick="chooseSimpleSource('studio',this)">Bambu Studio (compu)</button>
+            <button type="button" class="simple-choice" aria-pressed="false" onclick="chooseSimpleSource('handy',this)">Bambu Handy (celular)</button>
+          </div>
+          <div id="simpleStudio">
+            <ol class="simple-instructions">
+              <li>Acomodá la pieza en Bambu Studio y tocá <strong>Laminar placa</strong>.</li>
+              <li>Exportá la placa: el archivo termina en <strong>.gcode.3mf</strong>.</li>
+            </ol>
+            <div class="simple-drop" id="simpleDrop">
+              <strong>Soltá tu archivo acá</strong>
+              <label class="gcode-btn">Elegir archivo<input type="file" accept=".3mf,.gcode,.gco,.stl" onchange="handleFileImport(this.files[0])"></label>
+            </div>
+          </div>
+          <div id="simpleHandy" hidden>
+            <p>Handy no exporta archivos. Abrí los detalles de la impresión en la app y copiá el tiempo y los gramos.</p>
+            <div class="simple-pair">
+              <label class="simple-field">Tiempo (horas)<input type="number" id="handyHours" min="0" step="0.1" inputmode="decimal" placeholder="Ej.: 2.5"></label>
+              <label class="simple-field">Filamento (gramos)<input type="number" id="handyGrams" min="0" step="0.1" inputmode="decimal" placeholder="Ej.: 48"></label>
+            </div>
+            <button type="button" class="simple-next" onclick="applyHandyData()">Usar estos datos</button>
+          </div>
+          <p id="simpleImportStatus" class="simple-note" aria-live="polite">Todavía no hay datos cargados.</p>
+        </section>
+        <section class="simple-step">
+          <h2>¿Cuántas necesitás?</h2>
+          <div class="simple-pair">
+            <div class="simple-field"><label for="simpleQuantity">Piezas a entregar</label>
+              <div class="stepper"><button type="button" class="simple-choice" aria-label="Una menos" onclick="simpleQuantity.stepDown();syncSimpleQuantity()">−</button><input type="number" id="simpleQuantity" min="1" step="1" value="1" oninput="syncSimpleQuantity()"><button type="button" class="simple-choice" aria-label="Una más" onclick="simpleQuantity.stepUp();syncSimpleQuantity()">+</button></div>
+            </div>
+            <div class="simple-field"><label for="simplePieces">Piezas que salen por tanda</label>
+              <div class="stepper"><button type="button" class="simple-choice" aria-label="Una menos por tanda" onclick="simplePieces.stepDown();syncSimplePieces()">−</button><input type="number" id="simplePieces" min="1" step="1" value="1" oninput="syncSimplePieces()"><button type="button" class="simple-choice" aria-label="Una más por tanda" onclick="simplePieces.stepUp();syncSimplePieces()">+</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="simple-step">
+          <h2>¿Qué precio le ponés?</h2>
+          <div class="simple-choice-row" role="group" aria-label="Tipo de precio">
+            <button type="button" class="simple-choice" aria-pressed="true" onclick="chooseSimpleRate('commercial',this)">Precio normal</button>
+            <button type="button" class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('frequent',this)">Cliente frecuente</button>
+            <button type="button" class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('student',this)">Amigos y familia</button>
+            <button type="button" class="simple-choice" aria-pressed="false" onclick="chooseSimpleRate('internal',this)">Al costo</button>
+          </div>
+        </section>
+      </div>
+      <section class="simple-result" id="simpleResult" aria-live="polite">
+        <h2>Precio del pedido</h2>
+        <p class="simple-empty">Cargá un archivo, o el tiempo y los gramos de Handy, para ver cuánto cobrar.</p>
+        <div class="simple-filled">
+          <div id="simplePrice" class="simple-price">—</div>
+          <p id="simpleUnit" class="simple-note"></p>
+          <p id="simpleDelivery" class="simple-note"></p>
+          <p class="simple-note">Incluye material, uso de impresora y electricidad. Sin pintura ni terminación adicional.</p>
+          <div id="simpleEstimate" class="simple-warning" hidden>Precio estimado: este archivo no trae tiempo ni gramos reales.</div>
+          <p id="simpleDefaults" class="simple-note"></p>
+          <div class="simple-actions">
+            <button type="button" class="simple-next" onclick="openWhatsAppModal()">Enviar por WhatsApp</button>
+            <button type="button" class="simple-choice" onclick="window.print()">Guardar como PDF</button>
+          </div>
+          <a href="#" class="simple-pro-link" onclick="setAppMode('pro');return false">Ajustar los valores en Pro</a>
+        </div>
+      </section>
+    </div>
+    <div class="simple-bar no-print"><strong id="simpleBarPrice"></strong><a class="header-btn" href="#simpleResult">Ver detalle</a></div>
   </main>
   <!-- Control Banner (Mode Switch, Tariff Profiles & 3D Import Hub) -->
   <div class="controls-banner no-print">
@@ -2050,16 +555,11 @@ body.is-pro #simpleFlow{display:none!important}
       <div class="controls-row">
         <div class="toolbar-left">
 
-          <div class="profile-pills" role="group" aria-label="Perfil de tarifa institucional">
-            <button type="button" class="profile-pill" data-profile="internal" onclick="setTariffProfile('internal')" title="Costo puro de reposición sin margen comercial">
-              Al costo
-            </button>
-            <button type="button" class="profile-pill" data-profile="student" onclick="setTariffProfile('student')" title="Tarifa académica con fondo mínimo de mantenimiento">
-              Estudiantil
-            </button>
-            <button type="button" class="profile-pill active" data-profile="commercial" onclick="setTariffProfile('commercial')" title="Tarifa completa para clientes externos">
-              Comercial Externo
-            </button>
+          <div class="profile-pills" role="group" aria-label="Tipo de precio">
+            <button type="button" class="profile-pill active" data-profile="commercial" onclick="setTariffProfile('commercial')" title="Venta a un cliente nuevo">Precio normal</button>
+            <button type="button" class="profile-pill" data-profile="frequent" onclick="setTariffProfile('frequent')" title="Descuento para quien te vuelve a comprar">Cliente frecuente</button>
+            <button type="button" class="profile-pill" data-profile="student" onclick="setTariffProfile('student')" title="Margen reducido">Amigos y familia</button>
+            <button type="button" class="profile-pill" data-profile="internal" onclick="setTariffProfile('internal')" title="Sin ganancia ni mano de obra">Al costo</button>
             <button type="button" class="profile-pill" data-profile="custom" onclick="setTariffProfile('custom')" title="Configuración manual libre">
               Personalizado
             </button>
@@ -2569,11 +1069,11 @@ body.is-pro #simpleFlow{display:none!important}
             <div class="field-row cols-2">
               <div class="field">
                 <label for="pdfClientName">Solicitante / Cliente</label>
-                <input type="text" id="pdfClientName" placeholder="Ej: Al costo Robótica / Juan Pérez">
+                <input type="text" id="pdfClientName" placeholder="Ej: Juan Pérez">
               </div>
               <div class="field">
                 <label for="pdfClientContact">Teléfono / Email del solicitante</label>
-                <input type="text" id="pdfClientContact" placeholder="Ej: +54 9 ... / correo@ises.edu">
+                <input type="text" id="pdfClientContact" placeholder="Ej: +54 9 ... / correo@ejemplo.com">
               </div>
             </div>
 
@@ -2613,7 +1113,7 @@ body.is-pro #simpleFlow{display:none!important}
 
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div>
-                <strong style="font-size: 0.8rem; color: var(--blue-900);">Logo institucional en PDF:</strong>
+                <strong style="font-size: 0.8rem; color: var(--blue-900);">Tu logo en el PDF:</strong>
                 <span id="pdfLogoStatus" style="font-size: 0.76rem; color: var(--text-muted); margin-left: 6px;">Usando emblema JZ3D oficial</span>
               </div>
               <div style="display: flex; gap: 8px;">
@@ -2639,7 +1139,7 @@ body.is-pro #simpleFlow{display:none!important}
           <div class="price-hero">
             <div class="price-hero-top">
               <div class="price-hero-label">Precio Sugerido del Pedido</div>
-              <span class="profile-active-chip" id="resProfileChip">Comercial Externo</span>
+              <span class="profile-active-chip" id="resProfileChip">Precio normal</span>
             </div>
             <div class="price-hero-val" id="resTotalPrice">$ 0</div>
             <div class="price-hero-sub">
@@ -2854,10 +1354,10 @@ body.is-pro #simpleFlow{display:none!important}
         </div>
 
         <div class="gantt-legend">
-          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--blue-900);"></span>Preparación / Slicing</span>
-          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--red-600);"></span>Placa Impar</span>
-          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--blue-700);"></span>Placa Par</span>
-          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: #2A1466;"></span>Terminación y Entrega</span>
+          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--mustard);"></span>Preparación / Slicing</span>
+          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--uv);"></span>Placa Impar</span>
+          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: #7a45d6;"></span>Placa Par</span>
+          <span class="gantt-legend-item"><span class="gantt-swatch" style="background: var(--lime);"></span>Terminación y Entrega</span>
         </div>
 
         <div class="plate-utilization-alert" id="plateUtilizationAlert"></div>
@@ -2905,9 +1405,8 @@ body.is-pro #simpleFlow{display:none!important}
   <section id="educacion" class="edu-section no-print">
     <div class="container">
       <div class="edu-heading">
-        <span>Fundamentos Académicos JZ3D — Cuentas en Vivo</span>
-        <h2>Ingeniería Económica en Fabricación Aditiva</h2>
-        <p>Cada fórmula se actualiza con los valores reales de tu proyecto actual para uso didáctico en clase y presupuestos transparentes.</p>
+        <h2>Cómo se calcula el precio</h2>
+        <p>Cada fórmula se actualiza con los valores reales de tu proyecto actual para que veas de dónde sale cada número.</p>
       </div>
 
       <div class="edu-grid">
@@ -2968,7 +1467,7 @@ body.is-pro #simpleFlow{display:none!important}
             <span>JZ3D</span>
           </div>
           <div class="print-logo-text">
-            <h2>INSTITUTO DE EDUCACIÓN SUPERIOR — JZ3D</h2>
+            <h2>JZ3D — Joaquín Zarza</h2>
             <p>JZ3D · Impresión 3D</p>
             <span class="print-doc-badge">PRESUPUESTO TÉCNICO OFICIAL FDM</span>
           </div>
@@ -3018,7 +1517,7 @@ body.is-pro #simpleFlow{display:none!important}
       <div class="print-totals-grid">
         <div>
           <div id="printInternalBox" class="print-internal-box" style="display: none;">
-            <strong style="color: #392078;">Desglose Técnico Interno (Uso de impresión):</strong>
+            <strong style="color: #392078;">Desglose Técnico Interno (solo para vos):</strong>
             <div style="margin-top: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px;">
               <span>Material y fallas:</span><strong id="printIntMat">$ 0</strong>
               <span>Máquina y energía:</span><strong id="printIntMac">$ 0</strong>
@@ -3124,7 +1623,7 @@ const viewerState = {
   slicerData: null, // if gcode or sliced 3mf
   wireframe: false,
   bedSize: 220,
-  modelColor: [0.86, 0.15, 0.15], // Institutional Red default
+  modelColor: [0.86, 0.15, 0.15], // default filament red
   theta: 0.78,
   phi: 0.95,
   radius: 160,
@@ -3983,12 +2482,10 @@ function applyTintToMaterialRow(row, hex, labelText, isWhite) {
   const { r, g, b } = hexToRgb(hex);
   if (isWhite) {
     row.style.borderColor = '#cbd5e1';
-    row.style.borderLeftColor = '#94a3b8';
-    row.style.background = 'linear-gradient(135deg, #ffffff 0%, #f6f4f1 100%)';
+    row.style.background = 'rgba(255,255,255,.06)';
   } else {
     row.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.38)`;
-    row.style.borderLeftColor = `rgb(${r}, ${g}, ${b})`;
-    row.style.background = `linear-gradient(135deg, rgba(${r}, ${g}, ${b}, 0.085) 0%, rgba(${r}, ${g}, ${b}, 0.025) 100%)`;
+    row.style.background = `rgba(${r}, ${g}, ${b}, 0.14)`;
   }
   const tag = $('.mat-color-tag', row);
   if (tag && labelText) {
@@ -4025,7 +2522,7 @@ function updateMaterialRowColor(row, fromManualPicker = false) {
 // Default Data & Presets
 // =========================================================================
 const defaultMaterials = [
-  { name: 'PLA Rojo JZ3D', spoolPrice: 25000, spoolWeight: 1000, grams: 25, basis: 'unit', includesWaste: true, waste: 5 }
+  { name: 'PLA Rojo', spoolPrice: 25000, spoolWeight: 1000, grams: 25, basis: 'unit', includesWaste: true, waste: 5 }
 ];
 
 const defaultLabor = [
@@ -4049,7 +2546,7 @@ const presets = {
     timeBasis: 'plate',
     materials: [
       { name: 'PLA Blanco JZ3D', spoolPrice: 25000, spoolWeight: 1000, grams: 12, basis: 'unit', includesWaste: true, waste: 5 },
-      { name: 'PLA Rojo JZ3D', spoolPrice: 25000, spoolWeight: 1000, grams: 6, basis: 'unit', includesWaste: true, waste: 5 }
+      { name: 'PLA Rojo', spoolPrice: 25000, spoolWeight: 1000, grams: 6, basis: 'unit', includesWaste: true, waste: 5 }
     ],
     labor: [
       { name: 'Slicing y cambio de color', minutes: 15, rate: 4500, apply: 'once' },
@@ -4154,7 +2651,7 @@ function setAppMode(mode) {
 
 const TARIFF_PROFILES = {
   internal: {
-    label: 'Uso Al costo',
+    label: 'Al costo',
     margin: 0,
     method: 'margin',
     feePct: 0,
@@ -4162,11 +2659,11 @@ const TARIFF_PROFILES = {
     taxRate: 0,
     failureRate: 5,
     machineRate: 450,
-    laborRateScale: 0, // zero out labor cost for internal educational runs
-    toast: 'Perfil aplicado: Uso Al costo (Costo puro de reposición).'
+    laborRateScale: 0,
+    toast: 'Precio al costo: sin ganancia ni mano de obra.'
   },
   student: {
-    label: 'Tarifa Estudiantil',
+    label: 'Amigos y familia',
     margin: 15,
     method: 'margin',
     feePct: 0,
@@ -4175,10 +2672,22 @@ const TARIFF_PROFILES = {
     failureRate: 5,
     machineRate: 600,
     laborRateScale: 0.5,
-    toast: 'Perfil aplicado: Tarifa Estudiantil (15% fondo de reposición).'
+    toast: 'Precio para amigos y familia: 15% de margen.'
+  },
+  frequent: {
+    label: 'Cliente frecuente',
+    margin: 25,
+    method: 'margin',
+    feePct: 0,
+    feeFixed: 0,
+    taxRate: 0,
+    failureRate: 5,
+    machineRate: 700,
+    laborRateScale: 0.8,
+    toast: 'Precio de cliente frecuente: 25% de margen.'
   },
   commercial: {
-    label: 'Servicio Comercial',
+    label: 'Precio normal',
     margin: 35,
     method: 'margin',
     feePct: 0,
@@ -4187,7 +2696,7 @@ const TARIFF_PROFILES = {
     failureRate: 5,
     machineRate: 800,
     laborRateScale: 1,
-    toast: 'Perfil aplicado: Servicio Comercial Externo (35% margen).'
+    toast: 'Precio normal: 35% de margen.'
   }
 };
 
@@ -4231,8 +2740,9 @@ function updateProfileChip() {
   if (!chip) return;
   const labels = {
     internal: 'Al costo',
-    student: 'Estudiantil',
-    commercial: 'Comercial Externo',
+    student: 'Amigos y familia',
+    frequent: 'Cliente frecuente',
+    commercial: 'Precio normal',
     custom: 'Tarifa Personalizada'
   };
   chip.textContent = labels[activeProfile] || 'Comercial';
@@ -4757,15 +3267,57 @@ function chooseSimpleSource(source,button){document.querySelectorAll('#simpleFlo
 function chooseSimpleRate(profile,button){document.querySelectorAll('#simpleFlow .simple-choice').forEach(b=>{if(b.closest('.simple-choice-row')===button.closest('.simple-choice-row'))b.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');setTariffProfile(profile)}
 function syncSimpleQuantity() {
   const q=Math.max(1,parseInt(byId('simpleQuantity').value,10)||1);byId('quantity').value=q;if(appMode==='quick'&&simpleHasData){byId('timeBasis').value='plate';$$('#materialsList [data-row="material"]').forEach(row=>$('.mat-basis',row).value='plate')}runCalculation()}
-function initGlassRefraction(){const defs=document.querySelector('#glassFilters defs'),supported=CSS.supports('backdrop-filter','url(#glassProbe) blur(1px)');if(!supported||matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches)return;document.querySelectorAll('.header,.mode-pills,.simple-result').forEach((el,i)=>{el.classList.add('glass-surface');const id='glass-'+i,f=document.createElementNS('http://www.w3.org/2000/svg','filter'),im=document.createElementNS('http://www.w3.org/2000/svg','feImage'),d=document.createElementNS('http://www.w3.org/2000/svg','feDisplacementMap');f.id=id;for(const[k,v]of[['x','0'],['y','0'],['width','100%'],['height','100%'],['color-interpolation-filters','sRGB']])f.setAttribute(k,v);im.setAttribute('result','map');d.setAttribute('in','SourceGraphic');d.setAttribute('in2','map');d.setAttribute('scale','6');d.setAttribute('xChannelSelector','R');d.setAttribute('yChannelSelector','G');f.append(im,d);defs.append(f);const draw=()=>{const r=el.getBoundingClientRect(),w=Math.max(1,Math.ceil(r.width)),h=Math.max(1,Math.ceil(r.height)),rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||12,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),a=x.createImageData(w,h);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const t=Math.max(0,Math.min(1,(rad-Math.min(xx,y,w-1-xx,h-1-y))/16)),p=(y*w+xx)*4;a.data[p]=128+Math.round((xx<w/2?1:-1)*t*18);a.data[p+1]=128+Math.round((y<h/2?1:-1)*t*18);a.data[p+2]=128;a.data[p+3]=255}x.putImageData(a,0,0);im.setAttribute('href',c.toDataURL())};draw();new ResizeObserver(draw).observe(el);el.style.backdropFilter='url(#'+id+') blur(12px) saturate(1.25)';el.style.webkitBackdropFilter=el.style.backdropFilter})}
+function initGlassRefraction() {
+  const defs = document.querySelector('#glassFilters defs');
+  // Only Chromium applies an SVG filter inside backdrop-filter; others keep the CSS blur.
+  if (!navigator.userAgentData || matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches) return;
+  const NS = 'http://www.w3.org/2000/svg', BEZEL = 30, STRENGTH = 64;
+  const node = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+  document.querySelectorAll(matchMedia('(max-width: 920px)').matches ? '.header' : '.header, .simple-form, .simple-result, .price-hero').forEach((el, i) => {
+    const id = 'glass-' + i;
+    const filter = node('filter', { id, x: '0', y: '0', width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' });
+    const image = node('feImage', { result: 'map', x: '0', y: '0', preserveAspectRatio: 'none' });
+    filter.append(image, node('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: STRENGTH, xChannelSelector: 'R', yChannelSelector: 'G' }));
+    defs.append(filter);
+    el.classList.add('glass-surface');
+    const draw = () => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) return;
+      const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16, w / 2, h / 2);
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d'), map = ctx.createImageData(w, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const px = x + .5 - w / 2, py = y + .5 - h / 2;
+        const qx = Math.abs(px) - (w / 2 - radius), qy = Math.abs(py) - (h / 2 - radius);
+        const inside = -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius);
+        let nx = 0, ny = 0;
+        if (qx > 0 && qy > 0) { const len = Math.hypot(qx, qy); nx = qx / len; ny = qy / len; }
+        else if (qx > qy) nx = 1; else ny = 1;
+        const bend = Math.max(0, 1 - Math.max(0, inside) / BEZEL) ** 2;
+        const p = (y * w + x) * 4;
+        // negative: the rim samples from further inside, like a convex lens edge
+        map.data[p] = 128 - Math.sign(px) * nx * bend * 127;
+        map.data[p + 1] = 128 - Math.sign(py) * ny * bend * 127;
+        map.data[p + 2] = 128; map.data[p + 3] = 255;
+      }
+      ctx.putImageData(map, 0, 0);
+      image.setAttribute('width', w); image.setAttribute('height', h);
+      image.setAttribute('href', canvas.toDataURL());
+      el.style.backdropFilter = 'url(#' + id + ') blur(7px) saturate(1.5)';
+    };
+    let frame = 0;
+    new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); }).observe(el);
+  });
+}
 function syncSimplePieces() {
   byId('unitsPerPlate').value=Math.max(1,Math.floor(Number(byId('simplePieces').value)||1));if(simpleHasData)runCalculation()}
 function resetSimpleMaterials() {
   const rows=$$('#materialsList [data-row="material"]');rows.slice(1).forEach(row=>row.remove());const row=rows[0];$('.mat-grams',row).value=0;$('.mat-basis',row).value='plate';$$('#laborList [data-demo], #extrasList [data-demo]').forEach(row=>row.remove())}
 function applyHandyData() {
   const h=Math.max(0,Number(byId('handyHours').value)||0),g=Math.max(0,Number(byId('handyGrams').value)||0);if(!h||!g){byId('simpleImportStatus').textContent='Completá el tiempo y los gramos que muestra Handy.';return}resetSimpleMaterials();byId('unitsPerPlate').value=Math.max(1,Math.floor(Number(byId('simplePieces').value)||1));byId('printHours').value=Math.floor(h);byId('printMinutes').value=Math.round((h%1)*60);byId('timeBasis').value='plate';const row=$$('#materialsList [data-row="material"]')[0];$('.mat-grams',row).value=g;$('.mat-basis',row).value='plate';simpleHasData=true;simpleEstimateMode=false;byId('simpleImportStatus').textContent='Datos de Handy cargados para una impresión.';runCalculation()}
-function syncSimpleRateChoice(){const row=document.querySelectorAll('#simpleFlow .simple-choice-row')[1];if(!row)return;const shown=activeProfile==='internal'?'internal':activeProfile==='student'?'student':'commercial';row.querySelectorAll('.simple-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+shown+"'"))))}
-function updateSimpleResult(c){syncSimpleRateChoice();if(!c||!simpleHasData||appMode!=='quick')return;document.body.classList.add('simple-ready');byId('simplePrice').textContent=money(c.finalPrice);byId('simpleUnit').textContent=money(c.unitPrice)+' por pieza \u00b7 '+c.quantity+' '+(c.quantity===1?'copia':'copias');byId('simpleDelivery').textContent='Entrega estimada: '+c.leadText+' ('+c.etaText+').';byId('simpleEstimate').hidden=!simpleEstimateMode;byId('simpleDefaults').textContent='Valores asumidos: PLA, impresora y energ\u00eda con valores est\u00e1ndar; '+(TARIFF_PROFILES[activeProfile]?.label||'personalizada')+'. Pod\u00e9s ajustarlos en Pro.'+($$('#laborList [data-row], #extrasList [data-row]').length?' Suma la mano de obra y los extras cargados en Pro.':'')}
+function syncSimpleRateChoice(){const row=document.querySelectorAll('#simpleFlow .simple-choice-row')[1];if(!row)return;const shown=TARIFF_PROFILES[activeProfile]?activeProfile:'commercial';row.querySelectorAll('.simple-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('onclick').includes("'"+shown+"'"))))}
+function updateSimpleResult(c){syncSimpleRateChoice();if(!c||!simpleHasData||appMode!=='quick')return;document.body.classList.add('simple-ready');byId('simplePrice').textContent=byId('simpleBarPrice').textContent=money(c.finalPrice);byId('simpleUnit').textContent=money(c.unitPrice)+' por pieza \u00b7 '+c.quantity+' '+(c.quantity===1?'pieza':'piezas');byId('simpleDelivery').textContent='Entrega estimada: '+c.etaText+'.';byId('simpleEstimate').hidden=!simpleEstimateMode;byId('simpleDefaults').textContent='Valores asumidos: PLA, impresora y energ\u00eda con valores est\u00e1ndar; '+(TARIFF_PROFILES[activeProfile]?.label||'personalizada')+'. Pod\u00e9s ajustarlos en Pro.'+($$('#laborList [data-row], #extrasList [data-row]').length?' Suma la mano de obra y los extras cargados en Pro.':'')}
 function aggregate3MFMetadata(metaNodes, filamentNodes) {
   const seconds=metaNodes.reduce((sum,m)=>sum+(m.key==='prediction'?(parseFloat(m.value)||0):0),0);
   const merged=new Map();
@@ -5133,7 +3685,7 @@ function handleLogoUpload(file) {
     updatePrintLogoPreview();
     if (lastCalc) populatePrintSheet(lastCalc);
     scheduleSave();
-    showToast('Logo institucional personalizado cargado para el PDF.');
+    showToast('Logo cargado para el PDF.');
   };
   reader.readAsDataURL(file);
 }
@@ -5277,7 +3829,7 @@ function applySlicerMetadataToCalc(slicerData, fileName) {
   byId('simpleImportStatus').textContent = 'Datos de impresi\u00f3n le\u00eddos desde el archivo.';
   const totalG = (slicerData.weights || []).reduce((a, b) => a + b, 0);
   byId('gcodeStatusText').innerHTML =
-    `<strong style="color: #2A1466;"> ¡Leído con éxito!</strong> ${escapeHtml(slicerData.slicerName)}. Tiempo: ${formatDuration(slicerData.seconds / 3600)} · Filamento: ${dec(totalG, 1)} g.`;
+    `<strong style="color: var(--lime);"> ¡Leído con éxito!</strong> ${escapeHtml(slicerData.slicerName)}. Tiempo: ${formatDuration(slicerData.seconds / 3600)} · Filamento: ${dec(totalG, 1)} g.`;
   runCalculation();
   showToast('Datos importados automáticamente a la calculadora.');
 }
@@ -5308,7 +3860,7 @@ async function handleFileImport(file) {
       activateViewerWithMesh(metrics, file.name, 'STL', null);
       simpleEstimateMode = true; simpleHasData = true; updateViewerEstimation(); applyViewerToCalculator();
       byId('simpleImportStatus').textContent = 'Este archivo no trae los datos de impresi\u00f3n. Mostramos una estimaci\u00f3n basada en la geometr\u00eda.';
-      status.innerHTML = `<strong style="color: #5B21E6;"> Modelo STL cargado en Visor 3D.</strong> Dimensiones: ${dec(metrics.bbox.dx, 1)}×${dec(metrics.bbox.dy, 1)}×${dec(metrics.bbox.dz, 1)} mm · Volumen: ${dec(metrics.volumeCm3, 1)} cm³.`;
+      status.innerHTML = `<strong style="color: var(--lime);"> Modelo STL cargado en Visor 3D.</strong> Dimensiones: ${dec(metrics.bbox.dx, 1)}×${dec(metrics.bbox.dy, 1)}×${dec(metrics.bbox.dz, 1)} mm · Volumen: ${dec(metrics.volumeCm3, 1)} cm³.`;
       showToast('STL visualizado. Revisá la estimación y tocá "Aplicar a calculadora".');
       return;
     }
@@ -5325,7 +3877,7 @@ async function handleFileImport(file) {
         simpleEstimateMode = true; simpleHasData = true;
         updateViewerEstimation(); applyViewerToCalculator();
         byId('simpleImportStatus').textContent = 'Este archivo no trae los datos de impresi\u00f3n. Mostramos una estimaci\u00f3n basada en la geometr\u00eda.';
-        status.innerHTML = `<strong style="color: #5B21E6;"> Modelo 3MF cargado en Visor 3D.</strong> Volumen: ${dec(meshMetrics.volumeCm3, 1)} cm³. Ajustá el relleno y aplicá la estimación.`;
+        status.innerHTML = `<strong style="color: var(--lime);"> Modelo 3MF cargado en Visor 3D.</strong> Volumen: ${dec(meshMetrics.volumeCm3, 1)} cm³. Ajustá el relleno y aplicá la estimación.`;
         showToast('3MF cargado en Visor 3D.');
       } else {
         status.textContent = 'El archivo .3mf no contenía geometría ni metadatos de laminado legibles.';
@@ -5681,14 +4233,15 @@ window.addEventListener('DOMContentLoaded', () => {
   initGlassRefraction();
   restoreState();
   const savedMode=localStorage.getItem(MODE_STORAGE_KEY) || (localStorage.getItem(STORAGE_KEY) ? 'pro' : 'quick');
-  if (!localStorage.getItem(STORAGE_KEY)) { byId('quantity').value=1; setTariffProfile('student', true); }
+  if (!localStorage.getItem(STORAGE_KEY)) { byId('quantity').value=1; setTariffProfile('commercial', true); }
   else byId('simpleQuantity').value=byId('quantity').value;
   setAppMode(savedMode==='pro'?'pro':'quick');
   runCalculation();
   byId('calcForm').addEventListener('input', e => { delete e.target.closest('[data-row]')?.dataset.demo; });
+  new IntersectionObserver(([e]) => document.querySelector('.simple-bar').classList.toggle('covered', e.isIntersecting)).observe(byId('simpleResult'));
   const simpleDrop=byId('simpleDrop');
-  ['dragenter','dragover'].forEach(ev=>simpleDrop?.addEventListener(ev,e=>{e.preventDefault();simpleDrop.style.background='#f7f4fd';}));
-  ['dragleave','drop'].forEach(ev=>simpleDrop?.addEventListener(ev,e=>{e.preventDefault();simpleDrop.style.background='';}));
+  ['dragenter','dragover'].forEach(ev=>simpleDrop?.addEventListener(ev,e=>{e.preventDefault();simpleDrop.classList.add('dragover');}));
+  ['dragleave','drop'].forEach(ev=>simpleDrop?.addEventListener(ev,e=>{e.preventDefault();simpleDrop.classList.remove('dragover');}));
   simpleDrop?.addEventListener('drop',e=>{if(e.dataTransfer?.files?.[0])handleFileImport(e.dataTransfer.files[0]);});
 });
 
